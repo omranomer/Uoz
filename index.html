@@ -400,6 +400,7 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
       <div style="min-width:42px"></div>
     </div>
     <div class="rcard">
+      <div id="crisis" role="alert" style="display:none;text-align:right;line-height:1.9;font-size:14px;font-weight:700;border:2px solid #e11d48;background:rgba(225,29,72,.18);border-radius:16px;padding:14px;margin-bottom:14px">تو ب تنێ نینی. تە دیار کر کو هزرێن زیانگەهاندنا خوە ل دەڤ تە هەنە. تکایە ئەڤرۆ دگەل کەسەکێ باوەرپێکری یان پسپۆرەکێ دەروونی باخڤە. ئەگەر نوکە د مەترسیێ دایی، ب تنێ نەمینە، پەیوەندیێ ب <a href="tel:122" style="color:inherit;font-size:18px">١٢٢</a> بکە یان هەرە نێزیکترین فریاکەفتنا نەخوەشخانەیێ.</div>
       <div class="score-wrap">
         <svg width="150" height="150"><circle class="score-bg" cx="75" cy="75" r="62"/><circle class="score-fill" id="scoreFill" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/></svg>
         <div class="score-inner">
@@ -642,6 +643,7 @@ const socOpts=[
   {text:"هەردەم",score:4}
 ];
 
+const pssR=[{text:"هەرگیز",score:4},{text:"ب دەگمەن",score:3},{text:"هندەک جاران",score:2},{text:"زۆر جاران",score:1},{text:"هەردەم",score:0}];
 const conf1=[{text:"ب شێوازێ ئاسایی",score:1},{text:"گەلەک جاران",score:2},{text:"هنده ك جاران",score:3},{text:"کێم جاران",score:4},{text:"چ جاران",score:5}];
 const conf=[{text:"ب شێوازێ ئاسایی",score:1},{text:"گەلەک جاران",score:2},{text:"جاران",score:3},{text:"کێم جاران",score:4},{text:"چ جاران",score:5}];
 
@@ -685,15 +687,15 @@ ptsd:{
     if(s<=45)return{c:"#f97316",t:"ئاستێ ناڤین بۆ بلند",d:"نمرەیا تە بڕینا کلینیکی دەرباز کریە. پێدڤی ب هەڵسەنگاندنا کلینیکی هەیە."};
     return{c:"#e11d48",t:"ئاستێ گران",d:"ئاماژەیەکا بهێز بۆ PTSD. شیرەت: ڕاوێژکاری ل گەل پسپۆرەکێ دەروونی (TF-CBT / EMDR)."};
   },
-  refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>National Center for PTSD (VA):</strong> PCL-5 — 20 items, cut-off 31-33<br><a href="https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li><li><strong>APA DSM-5-TR:</strong><br><a href="https://www.psychiatry.org/patients-families/ptsd/what-is-ptsd" target="_blank">🔗 APA</a></li></ul>`
+  refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>National Center for PTSD (VA):</strong> PCL-5 — 20 items, cut-off 31-33<br><a href="https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li><li><strong>APA DSM-5-TR:</strong><br><a href="https://www.psychiatry.org/patients-families/ptsd/what-is-ptsd" target="_blank">🔗 APA</a></li></ul><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Posttraumatic Stress Disorder.</li><li>World Health Organization. <i>ICD-11</i>: 6B40 PTSD — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Weathers, F. W., et al. (2013). <i>The PTSD Checklist for DSM-5 (PCL-5)</i>. National Center for PTSD.</li><li>Forbes, D., Bisson, J., Monson, C., &amp; Berliner, L. (2020). <i>Effective Treatments for PTSD</i> (3rd ed.). Guilford.</li></ul>`
 },
 /* 2. OCD */
 ocd:{
   c:"#6366f1",icon:`<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="M21 3v6h-6"/></svg>`,
   tag:"١٠ پرسیار • Y-BOCS",
   title:"پشکنینا OCD",
-  desc:"پێوەرێ فەرمی یێ Y-BOCS ب ١٠ پرسیاران. بڕینا کلینیکی: ١٢.",
-  qBadge:"Y-BOCS — Cut-off ١٢",
+  desc:"پێوەرێ Y-BOCS ب ١٠ پرسیاران. گرانیا نیشانان دپیڤیت.",
+  qBadge:"Y-BOCS — نمرە ٠-٤٠",
   qTitle:"پشکنینا وەسواسێ قەهری (OCD)",
   qSub:"ئەڤ ١٠ پرسیار ب شێوەیەکێ فەرمی ئاستێ OCD دپیڤینن.",
   max:40,
@@ -711,52 +713,51 @@ ocd:{
     {s:"comp",c:"ڕەفتارێن قەهری",q:"١٠. چەند کۆنتڕۆڵا ڤان ڕەفتاران ل دەست تە دا یە؟",o:[{text:"ب تەمامی",score:0},{text:"زۆر",score:1},{text:"ناڤنجی",score:2},{text:"کێم",score:3},{text:"ب هیچ شێوەیەکی",score:4}]}
   ],
   eval(s){
-    if(s<=14)return{c:"#10b981",t:"ئاستێ نەکلینیکی (٠-١٤)",d:"نیشانێن OCD ل دەڤ تە د دیار نینن یان گەلەک کێمن."};
-    if(s<=21)return{c:"#f59e0b",t:"ئاستێ سڤک (١٥-٢١)",d:"ئاستەکێ سڤک یێ نیشانێن OCD. شیرەت: ڕاوێژکاری ل گەل دەروونناس."};
-    if(s<=34)return{c:"#f97316",t:"ئاستێ ناڤین (٢٢-٣٤)",d:"ئاستەکێ ناڤین یێ OCD. پێدڤی ب چارەسەریا CBT هەیە."};
-    return{c:"#e11d48",t:"ئاستێ گران (٣٥-٤٠)",d:"ئاستەکێ گران و توند. شیرەت: دەستبەجێ سەرەدانا پسپۆر (ERP)."};
+    if(s<=7)return{c:"#10b981",t:"نەکلینیکی (٠-٧)",d:"نیشانێن OCD گەلەک کێمن یان د دیار نینن."};
+    if(s<=15)return{c:"#3b82f6",t:"ئاستێ سڤک (٨-١٥)",d:"نیشانێن سڤک یێن OCD هەنە. ئەگەر تە بێزار دکەن، دگەل دەروونناسەکی باخڤە."};
+    if(s<=23)return{c:"#f59e0b",t:"ئاستێ ناڤنجی (١٦-٢٣)",d:"نیشانێن ناڤنجی یێن OCD. شیرەت: سەرەدانا پسپۆرەکێ دەروونی بکە (CBT / ERP)."};
+    if(s<=31)return{c:"#f97316",t:"ئاستێ گران (٢٤-٣١)",d:"نیشانێن گران. پێدڤیە سەرەدانا پسپۆرەکێ دەروونی بکەی."};
+    return{c:"#e11d48",t:"ئاستێ زۆر گران (٣٢-٤٠)",d:"نیشانێن زۆر گران. تکایە ب زووترین دەم سەرەدانا پسپۆرەکێ دەروونی بکە."};
   },
-  refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>Y-BOCS Severity:</strong> non-clinical 0-14, mild 15-21, moderate 22-34, severe 35-50<br><a href="https://iocdf.org/about-ocd/" target="_blank">🔗 IOCDF</a></li></ul>`
+  refs:`<h4>📚 ژێدەر:</h4><ul><li><a href="https://iocdf.org/about-ocd/" target="_blank" rel="noopener">🔗 IOCDF — About OCD</a></li></ul><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Obsessive-Compulsive Disorder.</li><li>World Health Organization. <i>ICD-11</i>: 6B20 OCD — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Goodman, W. K., et al. (1989). The Yale-Brown Obsessive Compulsive Scale. <i>Archives of General Psychiatry</i>, 46, 1006-1011.</li><li>Foa, E. B., Yadin, E., &amp; Lichner, T. K. (2012). <i>Exposure and Response (Ritual) Prevention for OCD</i>. Oxford University Press.</li></ul>`
 },
 /* 3. Stress */
 stress:{
   c:"#d97706",icon:`<svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
   tag:"١٠ پرسیار • PSS-10",
   title:"پشکنینا فشارا دەروونی",
-  desc:"پێوەرێ فەرمی یێ PSS-10. نمرە ٠-٤٠. ناڤنجی: ١٢-١٥.",
+  desc:"پێوەرێ PSS-10. نمرە ٠-٤٠.",
   qBadge:"PSS-10 — نمرە ٠-٤٠",
   qTitle:"پشکنینا ئاستێ فشارا دەروونی",
   qSub:"د هەیڤا دەربازبووی دا، چەند جاران ڤان هەستان هەبوونە؟",
   max:40,
-  subs:{s1:{name:"فشارا هزری",max:20},s2:{name:"نیشانێن جەستەیی",max:20}},
+  subs:{s1:{name:"هەستا بێ دەستهەلاتیێ",max:24},s2:{name:"کێمیا باوەریێ ب شیانان",max:16}},
   qs:[
-    {s:"s1",c:"فشارا هزری",q:"١. چەند جاران هەست ب نەئارامی کریە ژ بەر تشتەکێ نەچاڤەڕێ؟",o:pss},
-    {s:"s1",c:"فشارا هزری",q:"٢. چەند جاران هەست کریە کو نەشێی تشتێن گرنگ کۆنتڕۆڵ بکەی؟",o:pss},
-    {s:"s1",c:"فشارا هزری",q:"٣. چەند جاران هەست ب نەئارامی و فشارێ کریە؟",o:pss},
-    {s:"s1",c:"فشارا هزری",q:"٤. چەند جاران هەست کریە کو ئاریشە ل سەر ئێک کۆم بووینە؟",o:pss},
-    {s:"s1",c:"فشارا هزری",q:"٥. چەند جاران هەست ب دڵەڕاوکێیێ کریە کو تشتەکێ خراب دێ ڕوی دەت؟",o:pss},
-    {s:"s2",c:"نیشانێن جەستەیی",q:"٦. چەند جاران تووشی نیشانێن جەستەیی یێن فشارێ بوویە؟",o:pss},
-    {s:"s2",c:"نیشانێن جەستەیی",q:"٧. چەند جاران تووشی زەحمەتیا خەوتنێ بوویە ژ بەر هزرکرنێ؟",o:pss},
-    {s:"s2",c:"نیشانێن جەستەیی",q:"٨. چەند جاران هەست ب وەستیان و نەمانا وزە کریە؟",o:pss},
-    {s:"s2",c:"نیشانێن جەستەیی",q:"٩. چەند جاران ژ بەر کێشەیێن بچووک توڕە بوویە؟",o:pss},
-    {s:"s2",c:"نیشانێن جەستەیی",q:"١٠. چەند جاران زەحمەتی دیتیە کو ب تەمامی ئارام ببی؟",o:pss}
+    {s:"s1",c:"هەیڤا بۆری",q:"١. چەند جاران ژ بەر تشتەکێ چاڤەڕێنەکری نەئارام بووی؟",o:pss},
+    {s:"s1",c:"هەیڤا بۆری",q:"٢. چەند جاران هەست کریە کو نەشێی تشتێن گرنگ د ژیانا خوە دا کۆنتڕۆڵ بکەی؟",o:pss},
+    {s:"s1",c:"هەیڤا بۆری",q:"٣. چەند جاران هەست ب تووڕەبوونا دەمارگیری و فشارێ کریە؟",o:pss},
+    {s:"s2",c:"هەیڤا بۆری",q:"٤. چەند جاران باوەریا تە ب شیانێن خوە هەبوو کو ئاریشێن خوە یێن کەسی چارەسەر بکەی؟",o:pssR},
+    {s:"s2",c:"هەیڤا بۆری",q:"٥. چەند جاران هەست کریە کو کاروبار وەک تە دڤێت ب ڕێڤە دچن؟",o:pssR},
+    {s:"s1",c:"هەیڤا بۆری",q:"٦. چەند جاران دیتیە کو نەشێی دەرهەقی هەمی وان تشتان دەرکەڤی یێن دڤیا بکەی؟",o:pss},
+    {s:"s2",c:"هەیڤا بۆری",q:"٧. چەند جاران شیایە تشتێن کو تە بێزار دکەن د ژیانا خوە دا کۆنتڕۆڵ بکەی؟",o:pssR},
+    {s:"s2",c:"هەیڤا بۆری",q:"٨. چەند جاران هەست کریە کو تو ب سەر کاروباران دا زال بووی؟",o:pssR},
+    {s:"s1",c:"هەیڤا بۆری",q:"٩. چەند جاران ژ بەر وان تشتێن کو ژ دەستێ تە دەرکەفتی بوون توڕە بووی؟",o:pss},
+    {s:"s1",c:"هەیڤا بۆری",q:"١٠. چەند جاران هەست کریە کو زەحمەتی هند کەلەکە بووینە کو نەشێی ب سەر وان دا زال ببی؟",o:pss}
   ],
   eval(s){
-    if(s<=7)return{c:"#10b981",t:"فشارا کێم (٠-٧)",d:"ئاستێ فشارا تە گەلەک کێمە و ژ ناڤنجی یێ جڤاکی کێمترە."};
-    if(s<=11)return{c:"#3b82f6",t:"فشارا سڤک (٨-١١)",d:"ئاستێ فشارا تە هەتا ڕادەیەکێ کێمتر ژ ناڤنجی یە."};
-    if(s<=15)return{c:"#f59e0b",t:"فشارا ناڤنجی (١٢-١٥)",d:"ئاستێ فشارا تە ناڤنجی یە — وەک پتریا خەلکی."};
-    if(s<=20)return{c:"#f97316",t:"فشارا بلند (١٦-٢٠)",d:"ئاستێ فشارا تە ژ ناڤنجی بلندترە. شیرەت: بێهنڤەدان و ڕێکخستنا خەوێ."};
-    return{c:"#e11d48",t:"فشارا زێدە (٢١-٤٠)",d:"ئاستێ فشارا تە زۆر بلندە. شیرەت: ڕاوێژکاری ل گەل پسپۆرەکێ دەروونی."};
+    if(s<=13)return{c:"#10b981",t:"فشارا کێم (٠-١٣)",d:"ئاستێ فشارا تە یێ کێمە. خەو، لڤین و پەیوەندیێن خوە بپارێزە."};
+    if(s<=26)return{c:"#f59e0b",t:"فشارا ناڤنجی (١٤-٢٦)",d:"ئاستێ فشارا تە ناڤنجی یە. بێهنڤەدان و ڕاهێنانێن هەناسەدانێ دشێن هاریکار بن."};
+    return{c:"#e11d48",t:"فشارا بلند (٢٧-٤٠)",d:"ئاستێ فشارا تە بلندە. شیرەت: دگەل پسپۆرەکێ دەروونی باخڤە."};
   },
-  refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>PSS-10 Scoring:</strong> 0-7 much lower, 8-11 slightly lower, 12-15 average, 16-20 slightly higher, >20 much higher<br><a href="https://www.das.nh.gov/wellness/Docs/Percieved%20Stress%20Scale.pdf" target="_blank">🔗 پێوەرێ فەرمی</a></li></ul>`
+  refs:`<h4>📚 پێوەر:</h4><p>Cohen PSS-10. وەرگێڕانا بادینی نەهاتیە پشتڕاستکرن. سنوورێن ٠-١٣ / ١٤-٢٦ / ٢٧-٤٠ بتنێ بۆ ڕێنماییێ نە و سنوورێن کلینیکی نینن.</p><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Trauma- and Stressor-Related Disorders.</li><li>World Health Organization. <i>ICD-11</i>: 6B43 Adjustment disorder — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Cohen, S., Kamarck, T., &amp; Mermelstein, R. (1983). A global measure of perceived stress. <i>Journal of Health and Social Behavior</i>, 24, 385-396.</li><li>Lazarus, R. S., &amp; Folkman, S. (1984). <i>Stress, Appraisal, and Coping</i>. Springer.</li></ul>`
 },
 /* 4. Honesty */
 honesty:{
   c:"#0284c7",icon:`<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>`,
-  tag:"١٥ پرسیار • HEXACO",
+  tag:"١٥ پرسیار",
   title:"تاقیکرنا ڕاستگۆیی",
-  desc:"ئاستێ ڕاستگۆیی و ئەمانەت ل دویڤ HEXACO Honesty-Humility.",
-  qBadge:"HEXACO — Honesty-Humility",
+  desc:"خۆ-هەلسەنگاندنەکا گشتی یا ڕاستگۆیێ. نە پێوەرێ فەرمی یێ HEXACO یە.",
+  qBadge:"خۆ-هەلسەنگاندن",
   qTitle:"تاقیکرنا ڕاستگۆیی و ئەمانەت",
   qSub:"ب شێوەیەکێ ڕاستگۆیانە بەرسڤا ڤان ١٥ پرسیاران بدە.",
   max:60,
@@ -785,7 +786,7 @@ honesty:{
     if(a>=2.0)return{c:"#f59e0b",t:"ئاستێ ناڤنجی (٢.٠-٢.٧)",d:"ڕاستگۆییا تە گرێدایە ب بارودۆخ و بەرژەوەندیان ڤە."};
     return{c:"#e11d48",t:"ئاستێ نزم (ژ ٢.٠ کێمتر)",d:"تۆ گەلەک جاران پەنایێ دبەیە بەر ڤەشارتنا ڕاستیێ."};
   },
-  refs:`<h4>📚 ژێدەر:</h4><ul><li><strong>HEXACO-PI-R:</strong> Honesty-Humility<br><a href="https://hexaco.org/scaledescriptions" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li></ul>`
+  refs:`<h4>📚 ژێدەر:</h4><ul><li><strong>HEXACO-PI-R:</strong> Honesty-Humility<br><a href="https://hexaco.org/scaledescriptions" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li></ul><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>Ashton, M. C., &amp; Lee, K. (2007). Empirical, theoretical, and practical advantages of the HEXACO model. <i>Personality and Social Psychology Review</i>, 11, 150-166.</li><li>Lee, K., &amp; Ashton, M. C. (2012). <i>The H Factor of Personality</i>. Wilfrid Laurier University Press.</li></ul>`
 },
 /* 5. Jealousy */
 jealousy:{
@@ -822,7 +823,7 @@ jealousy:{
     if(s<=22)return{c:"#f59e0b",t:"ئاستێ ناڤنجی (١٢-٢٢)",d:"هندەک نیشانێن حەسویدی و غیرەتێ ل دەف تە هەنە کو دبنە ئەگەرا نەئارامیێ د پەیوەندیا تە دا. شیرەت: دگەل شەریکێ خوە باخڤە و کار ل سەر باوەریا خوە ب خوە بکە."};
     return{c:"#e11d48",t:"ئاستێ بلند (٢٣-٣٤)",d:"حەسویدی و غیرەت د ژیانا تە دا گەلەک ب هێزن و دشێن پەیوەندیا تە تێک بدەن. ب گەرمی شیرەت ل تە دهێتە کرن کو سەرەدانا پسپۆرەکێ دەروونی بکەی."};
   },
-  refs:`<h4>📚 ژێدەر:</h4><ul><li><strong>عەرەب ثێراپی — تاقیکرنا غیرەتێ بۆ ژنان:</strong><br><a href="https://arabtherapy.com/ar/tools/jealousy-female" target="_blank">🔗 ماڵپەڕێ تاقیکرنێ</a></li></ul>`
+  refs:`<h4>📚 ژێدەر:</h4><ul><li><strong>عەرەب ثێراپی — تاقیکرنا غیرەتێ بۆ ژنان:</strong><br><a href="https://arabtherapy.com/ar/tools/jealousy-female" target="_blank">🔗 ماڵپەڕێ تاقیکرنێ</a></li></ul><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Delusional Disorder, jealous type (تنێ بۆ حاڵەتێن نەخوەشیێ).</li><li>World Health Organization. <i>ICD-11</i>: 6A24 Delusional disorder — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Buss, D. M. (2000). <i>The Dangerous Passion</i>. Free Press.</li><li>White, G. L., &amp; Mullen, P. E. (1989). <i>Jealousy: Theory, Research, and Clinical Strategies</i>. Guilford.</li></ul>`
 },
 /* 6. Social Anxiety */
 socialAnxiety:{
@@ -852,37 +853,37 @@ socialAnxiety:{
     if(s<=27)return{c:"#f59e0b",t:"نیشانێن ناڤنجی (١٤-٢٧)",d:"هندەک نیشانێن دلەڕاوکێیا جڤاکی ل دەف تە هەنە. باشترە دگەل نۆژدار یان پسپۆرێ دەروونی باخڤی. (ژێدەرا شیرەتێ: NHS)"};
     return{c:"#e11d48",t:"نیشانێن زۆر (٢٨-٤٠)",d:"بەرسڤێن تە گەلەک نیشان دیار دکەن. سەرەدانا پسپۆرەکێ دەروونی بکە دا هەلسەنگاندنەکا تەمام بۆ تە بهێتە کرن. چارەسەری هەیە، وەک چارەسەریا هزری و ڕەفتاری (CBT). (ژێدەرا شیرەتێ: NIMH)"};
   },
-  refs:`<h4>📚 ژێدەر:</h4><p>پرسیار ل سەر بنەمایێ نیشانێن ڤان ژێدەران هاتینە نڤیسین. سنوورێن خالان بتنێ بۆ ڕێنماییێ نە و ب شێوەیەکێ زانستی نەهاتینە پشتڕاستکرن.</p><ul><li><a href="https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness" target="_blank">🔗 NIMH — Social Anxiety Disorder</a></li><li><a href="https://www.nhs.uk/mental-health/conditions/social-anxiety/" target="_blank">🔗 NHS — Social Anxiety</a></li><li><a href="https://www.nice.org.uk/guidance/cg159/ifp/chapter/Assessment-and-diagnosis-for-adults" target="_blank">🔗 NICE CG159 — Assessment</a></li></ul>`
+  refs:`<h4>📚 ژێدەر:</h4><p>پرسیار ل سەر بنەمایێ نیشانێن ڤان ژێدەران هاتینە نڤیسین. سنوورێن خالان بتنێ بۆ ڕێنماییێ نە و ب شێوەیەکێ زانستی نەهاتینە پشتڕاستکرن.</p><ul><li><a href="https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness" target="_blank">🔗 NIMH — Social Anxiety Disorder</a></li><li><a href="https://www.nhs.uk/mental-health/conditions/social-anxiety/" target="_blank">🔗 NHS — Social Anxiety</a></li><li><a href="https://www.nice.org.uk/guidance/cg159/ifp/chapter/Assessment-and-diagnosis-for-adults" target="_blank">🔗 NICE CG159 — Assessment</a></li></ul><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Social Anxiety Disorder.</li><li>World Health Organization. <i>ICD-11</i>: 6B04 Social anxiety disorder — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Clark, D. M., &amp; Wells, A. (1995). A cognitive model of social phobia. In <i>Social Phobia</i> (pp. 69-93). Guilford.</li><li>Liebowitz, M. R. (1987). Social phobia. <i>Modern Problems of Pharmacopsychiatry</i>, 22, 141-173.</li></ul>`
 },
 /* 7. Selfishness */
 selfish:{
   c:"#f59e0b",icon:`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`,
   tag:"١٠ پرسیار • ویب تێب",
   title:"پشکنینا خۆپەرستیێ",
-  desc:"ئایا تو کەسەکێ خۆپەرستی؟ تێستەکێ گشتی یێ ڕابواردنێ یە و دەستنیشانکرنا دەروونی نینە.",
+  desc:"تو چەند گرنگیێ ددەیە خوە و خەلکێ دی؟ تاقیکرنەکا گشتی یە، نە دەستنیشانکرنا دەروونی.",
   qBadge:"Selfishness Test",
   qTitle:"پشکنینا خۆپەرستیێ",
-  qSub:"بەرسڤا نێزیکترین بۆ ڕەفتارا خوە هەلبژێرە.",
+  qSub:"بەرسڤەکێ هەلبژێرە یا نێزیکی ڕەفتارا تە یا ڕاستەقینە بیت.",
   max:30,
   subs:{main:{name:"خۆپەرستی",max:30}},
   qs:[
-    {s:"main",c:"خۆپەرستی",q:"١. دەمێ تو دگەل شەریکێ خوە دەمێ خوە بۆری دکەی، کێ بڕیارێ ددەت تو چ بکەن؟",o:[{text:"ئەز هەردەم",score:3},{text:"زۆربەی جاران ئەز",score:2},{text:"ئەم دگەل ئێک بڕیارێ ددەین",score:1},{text:"ئەز بڕیارێ ددەمە شەریکێ خوە",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٢. هەڤالێن تە یێن نێزیک دڤێن بچنە جهەکێ یێ تە حەز ژێ نەکری. تو چ دکەی؟",o:[{text:"هەول ددەم هەمییان قایل بکەم کو ل دویڤ من بێن",score:3},{text:"هەول ددەم جهەکێ دی ب بژێرن",score:2},{text:"دچم، بەلێ ب نەحەزی",score:1},{text:"دچم و هەول ددەم چێژێ ژێ وەرگرم",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٣. ئایا ب پێ ل خەلکی دانانێ گەهشتنا ب سەرکەفتنێ قەبوولە؟",o:[{text:"ب تەمامی ڕازیم",score:3},{text:"هندەک جاران قەبوولە",score:2},{text:"زۆر نە قەبوولە",score:1},{text:"ب تەمامی ڕەتدکەم",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٤. ئایا د زارۆکینیێ دا ب «چاڤتەنگ» یان «خۆپەرست» هاتیە ناڤکرن؟",o:[{text:"گەلەک جاران",score:3},{text:"هندەک جاران",score:2},{text:"ب دەگمەن",score:1},{text:"چو جاران",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٥. دەمێ تو پاکەتەکا خوارنێ ڤەدکەی، تو چ دکەی؟",o:[{text:"ب تنێ دخۆم",score:3},{text:"ئەگەر کەسەک داخواز بکەت پشکێ ددەم",score:2},{text:"هندەک کەسان پشکدار دکەم",score:1},{text:"دەستبەجێ نیشانی هەمییان ددەم",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٦. ئایا دڤێت مرۆڤ تنێ ئەو تشت بکەت یێ بۆ وی باشە؟",o:[{text:"گەلەک ژیرانەیە",score:3},{text:"هندەک جاران دروستە",score:2},{text:"نە باشە",score:1},{text:"گەلەک خرابە",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٧. ئایا هەر تشتەکێ مرۆڤ دکەت ب مەرەمێ خێرا خوە یە؟",o:[{text:"ب تەمامی ڕازیم",score:3},{text:"زۆربەی جاران ڕاستە",score:2},{text:"هندەک جاران ڕاستە",score:1},{text:"هیچ ڕاست نینە",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٨. تو چ بیر ل وی کەسی دکەی یێ ڕەخنێ ل تە دگریت؟",o:[{text:"وی نەزان دبینم",score:3},{text:"ڕەخنەکا نەدروست دبینم",score:2},{text:"گوهدارییێ دکەم",score:1},{text:"دکارم قەبوول بکەم کو ڕەنگە ئەو ڕاست بیت",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"٩. ئایا بەخشینێ ددەیە خوازیاران یان ڕێکخراوان؟",o:[{text:"نەخێر، چو جاران",score:3},{text:"ب دەگمەن",score:2},{text:"هندەک جاران",score:1},{text:"هەردەم هاریکاریا پێدڤیان دکەم",score:0}]},
-    {s:"main",c:"خۆپەرستی",q:"١٠. کارمەندەکێ نوی هاریکاریێ ژ تە دڤێت چونکی بەرپرسێ کاری ئاماژە پێ کریە. تو چ دکەی؟",o:[{text:"ڕەتدکەم",score:3},{text:"ب نەحەزی و ب گازندە",score:2},{text:"ب نەحەزی هاریکاریێ ددەم",score:1},{text:"ب گەرمی هاریکاریێ ددەم",score:0}]}
+    {s:"main",c:"خۆپەرستی",q:"١. دەمێ تو و هەڤژینێ خوە (یان هەڤالێ خوە یێ نێزیک) پێکڤە دەمی دەرباز دکەن، کی بڕیارێ ددەت کا دێ چ کەن؟",o:[{text:"هەردەم ئەز",score:3},{text:"پتریا جاران ئەز",score:2},{text:"ئەم هەردوو پێکڤە بڕیارێ ددەین",score:1},{text:"ئەز دهێلم ئەو بڕیارێ بدەت",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٢. هەڤالێن تە دڤێن بچنە جهەکی کو تو حەز ژێ ناکەی. دێ چ کەی؟",o:[{text:"دێ هەول دەم وان قایل بکەم بێنە وی جهێ من دڤێت",score:3},{text:"دێ پێشنیارا جهەکێ دی کەم",score:2},{text:"دێ دگەل وان چم، بەلێ ب نەحەزی",score:1},{text:"دێ دگەل وان چم و هەول دەم کەیفێ ژێ وەرگرم",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٣. ئەگەر مرۆڤ بۆ سەرکەفتنا خوە زیانێ بگەهینیتە خەلکێ دی، تو ڤێ چەندێ دروست دبینی؟",o:[{text:"بەلێ، ب تەمامی دروستە",score:3},{text:"هندەک جاران دروستە",score:2},{text:"پتریا جاران نە دروستە",score:1},{text:"نەخێر، چو جاران دروست نینە",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٤. دەمێ تو زارۆک بووی، چەند جاران دگۆتە تە کو تو «چاڤبرسی» یان «خۆپەرستی»؟",o:[{text:"گەلەک جاران",score:3},{text:"هندەک جاران",score:2},{text:"کێم جاران",score:1},{text:"چو جاران",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٥. دەمێ تە پاکەتەکا خوارنێ هەبیت و خەلکەکێ دی ل دەڤ تە بیت، دێ چ کەی؟",o:[{text:"دێ ب تنێ خۆم",score:3},{text:"ئەگەر ئێکی داخواز کر، دێ دەمێ",score:2},{text:"دێ دەمە هندەکان ژ وان",score:1},{text:"ئێکسەر دێ دەمە هەمییان",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٦. «پێدڤیە مرۆڤ تنێ وی کاری بکەت یێ مفایێ خوە تێدا هەبیت.» تو چ دبێژی؟",o:[{text:"گەلەک گۆتنەکا ژیرانەیە",score:3},{text:"هندەک جاران دروستە",score:2},{text:"گۆتنەکا باش نینە",score:1},{text:"گۆتنەکا گەلەک خرابە",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٧. «هەر کارەکێ مرۆڤ دکەت، تنێ ژ بۆ مفایێ خوە دکەت.» تو چ دبێژی؟",o:[{text:"ب تەمامی دروستە",score:3},{text:"پتریا جاران دروستە",score:2},{text:"هندەک جاران دروستە",score:1},{text:"ب چو ڕەنگان دروست نینە",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٨. دەمێ کەسەک ڕەخنێ ل تە دگریت، تو چ هزر دکەی؟",o:[{text:"ئەو کەس تێناگەهیت",score:3},{text:"ڕەخنەیا وی نە دروستە",score:2},{text:"دێ گوهێ خوە دەمێ",score:1},{text:"دبیت ئەو ڕاست بێژیت",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"٩. تو هاریکاریا کەسێن هەژار یان ڕێکخراوێن خێرخوازی دکەی؟",o:[{text:"نەخێر، چو جاران",score:3},{text:"کێم جاران",score:2},{text:"هندەک جاران",score:1},{text:"هەردەم هاریکاریا کەسێن پێدڤی دکەم",score:0}]},
+    {s:"main",c:"خۆپەرستی",q:"١٠. کارمەندەکێ نوی داخوازا هاریکاریێ ژ تە دکەت، چونکی بەرپرسێ کاری گۆتیێ بێتە دەڤ تە. دێ چ کەی؟",o:[{text:"هاریکاریا وی ناکەم",score:3},{text:"دێ هاریکاریا وی کەم، بەلێ ب گازندە",score:2},{text:"دێ هاریکاریا وی کەم، بەلێ ب دلێ من نینە",score:1},{text:"ب دلخۆشی دێ هاریکاریا وی کەم",score:0}]}
   ],
   eval(s){
-    if(s<=10)return{c:"#10b981",t:"ئاستێ کێم (٠-١٠)",d:"تو ب گشتی گرنگیێ ب دیتنا کەسێن دی ددەی و د ڕەفتارا خوە دا هەڤسەنگی هەیە."};
-    if(s<=20)return{c:"#f59e0b",t:"ئاستێ ناڤنجی (١١-٢٠)",d:"هندەک جاران تو ب دەستپێشخەری بۆ خوە دکەی و هندەک جاران بۆ کەسێن دی. هەول بدە هەڤسەنگیێ د ناڤبەرا خوە و کەسێن دی دا بپارێزی."};
-    return{c:"#e11d48",t:"ئاستێ بلند (٢١-٣٠)",d:"بەرسڤێن تە نیشان ددەن کو تو گەلەک جاران بەرژەوەندیا خوە دکەیە پێش. باشترە گوهدارییا کەسێن دی بکەی و بەرچاڤ بگریێ کا ڕەفتارا تە چ کارتێکرنێ ل پەیوەندیان دکەت."};
+    if(s<=10)return{c:"#10b981",t:"خۆپەرستیا کێم (٠-١٠)",d:"تو ب گشتی گرنگیێ ددەیە هەست و پێدڤیێن خەلکێ دی، و هەڤسەنگیێ دپارێزی."};
+    if(s<=20)return{c:"#f59e0b",t:"خۆپەرستیا ناڤنجی (١١-٢٠)",d:"هندەک جاران مفایێ خوە ددەیە پێش و هندەک جاران هزرا خەلکێ دی دکەی. هەول بدە هەڤسەنگیێ د ناڤبەرا خوە و وان دا بپارێزی."};
+    return{c:"#e11d48",t:"خۆپەرستیا زێدە (٢١-٣٠)",d:"بەرسڤێن تە نیشان ددەن کو گەلەک جاران مفایێ خوە ددەیە پێش. باشترە پتر گوهێ خوە بدەیە خەلکێ دی و هزر بکەی کا ڕەفتارا تە چ کارتێکرنێ ل وان دکەت."};
   },
-  refs:`<h4>📚 ژێدەر:</h4><ul><li><a href="https://www.webteb.com/testyourself/%D9%87%D9%84-%D8%A7%D9%86%D8%AA-%D8%B4%D8%AE%D8%B5-%D8%A7%D9%86%D8%A7%D9%86%D9%8A-%D9%88%D9%85%D9%87%D8%AA%D9%85-%D8%A8%D9%86%D9%81%D8%B3%D9%83-%D9%81%D9%82%D8%B7" target="_blank">🔗 ویب تێب — هل أنت شخص أناني؟</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6206910" target="_blank">🔗 ICD-11 — Application of the ICD-11 classification of personality disorders (Bach &amp; First, 2018)</a></li><li><a href="https://psychiatryonline.org/doi/10.1176/appi.ajp.2014.14060723" target="_blank">🔗 DSM-5 — Narcissistic Personality Disorder: Diagnostic and Clinical Challenges (Am J Psychiatry)</a></li></ul>`
+  refs:`<h4>📚 ژێدەر:</h4><ul><li><a href="https://www.webteb.com/testyourself/%D9%87%D9%84-%D8%A7%D9%86%D8%AA-%D8%B4%D8%AE%D8%B5-%D8%A7%D9%86%D8%A7%D9%86%D9%8A-%D9%88%D9%85%D9%87%D8%AA%D9%85-%D8%A8%D9%86%D9%81%D8%B3%D9%83-%D9%81%D9%82%D8%B7" target="_blank">🔗 ویب تێب — هل أنت شخص أناني؟</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6206910" target="_blank">🔗 ICD-11 — Application of the ICD-11 classification of personality disorders (Bach &amp; First, 2018)</a></li><li><a href="https://psychiatryonline.org/doi/10.1176/appi.ajp.2014.14060723" target="_blank">🔗 DSM-5 — Narcissistic Personality Disorder: Diagnostic and Clinical Challenges (Am J Psychiatry)</a></li></ul><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Narcissistic Personality Disorder.</li><li>World Health Organization. <i>ICD-11</i>: 6D11.2 Dissociality — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Campbell, W. K., &amp; Miller, J. D. (2011). <i>The Handbook of Narcissism and Narcissistic Personality Disorder</i>. Wiley.</li></ul>`
 },
 /* 8. Self confidence */
 confidence:{
@@ -917,7 +918,7 @@ confidence:{
   <li><a href="https://www.merckmanuals.com/professional/psychiatric-disorders/personality-disorders/dependent-personality-disorder-dpd" target="_blank" rel="noopener">🔗 APA, DSM-5-TR (2022), pp. 768-771 — Dependent Personality Disorder (Merck Manual)</a></li>
   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6206910" target="_blank" rel="noopener">🔗 WHO ICD-11 — Self-functioning &amp; self-worth (Bach &amp; First, 2018)</a></li>
   <li>Bandura, A. (1997). <i>Self-Efficacy: The Exercise of Control</i>. Freeman.</li>
-  <li><a href="https://socy.umd.edu/about-us/rosenberg-self-esteem-scale" target="_blank" rel="noopener">🔗 Rosenberg, M. (1965). Society and the Adolescent Self-Image</a></li></ul>`
+  <li><a href="https://socy.umd.edu/about-us/rosenberg-self-esteem-scale" target="_blank" rel="noopener">🔗 Rosenberg, M. (1965). Society and the Adolescent Self-Image</a></li></ul><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>Branden, N. (1994). <i>The Six Pillars of Self-Esteem</i>. Bantam.</li></ul>`
 },
 /* 9. Anger */
 anger:{
@@ -949,12 +950,86 @@ anger:{
     if(s<=35)return{c:"#f59e0b",t:"توڕەبوونا نورماڵ (٢٤-٣٥)",d:"توڕەبوونا تە یا نورماڵە و بارا پتریا کەسان ئەڤ توڕەبوونە یا لدەڤ دیار و ئاشکەرایە ژبەرکو تو دشێی باشی و خرابیێ ژێک جودا بکەی و هەڤسەنگیێ بکەیە دناڤبەرا بێهنفرەهی و توڕەبوونێ دا و ئەڤ جۆرە توڕەبوونە یا بمفایە ژ بەر پاراستنا دەروونی کو مرۆڤ بەرەڤانیێ ژێ بکەت و سەرکەفتنا بدەست خوڤ بینیت بەرامبەری وێ زورداریا لێ هاتیە کرن یان مافێ وی هات بیتە خوارن."};
     return{c:"#10b981",t:"بێهنفرەهـ (٣٦-٤٨)",d:"یا ئاشکەرایە تو کەسەکی ب ئێک جاری یێ توڕە نینی و کەسەکێ بێهنفرەهی و دزانی دێ چەوا کونتڕولا توڕەبوونا خۆ کەی، داخازێ ژ تە دکەین لسەر ڤێ بێهنفرەهیا خۆ یێ بەردەوام بی و چ جارا یێ نەرێنی نە بی."};
   },
-  refs:`<h4>📚 ژێدەر:</h4><p>تاقیکرنەک لسەر توڕەبوونێ — ژ پەرتووکەکا دەروونناسیێ، لاپەرە ١٠٨. ئەڤ تاقیکرنە دەستنیشانکرنا نەخوەشیێ نینە.</p>`
+  refs:`<h4>📚 ژێدەر:</h4><p>تاقیکرنەک لسەر توڕەبوونێ — ژ پەرتووکەکا دەروونناسیێ، لاپەرە ١٠٨. ئەڤ تاقیکرنە دەستنیشانکرنا نەخوەشیێ نینە.</p><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Intermittent Explosive Disorder (تنێ بۆ حاڵەتێن نەخوەشیێ).</li><li>World Health Organization. <i>ICD-11</i>: 6C73 Intermittent explosive disorder — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Spielberger, C. D. (1999). <i>STAXI-2: State-Trait Anger Expression Inventory-2</i>. PAR.</li><li>Kassinove, H., &amp; Tafrate, R. C. (2002). <i>Anger Management: The Complete Treatment Guidebook for Practitioners</i>. Impact.</li></ul>`
+},
+/* 10. Depression (Beck) */
+depression:{
+  c:"#3b82f6",noParty:true,icon:`<svg viewBox="0 0 24 24"><path d="M20 17.6A5 5 0 0 0 18 8h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M12 17v4M16 19v2"/></svg>`,
+  tag:"٢١ پرسیار • بک",
+  title:"تاقیکرنا خەمۆکیێ",
+  desc:"پیڤەرێ بک (Beck) یێ خەمۆکیێ ب ٢١ پرسیاران.",
+  qBadge:"Beck — خەمۆکی",
+  qTitle:"تاقیکرنەک لسەر خەمۆکیێ",
+  qSub:"خواندەڤانێ هێژا دا کو بزانی ڕێژا خەمۆکیێ لدەڤ تە چەندە ڤی پیڤەری لسەر خۆیایەتیا خۆ بجهبینە، ڤان دەربرینا ب باشی بخوینە.",
+  max:63,
+  subs:{main:{name:"خالێن تە",max:63}},
+  qs:[
+    {s:"main",c:"پیڤەرێ بک",q:"١. خەمگینی:",o:[{text:"هەست ب خەمگینیێ ناکەم.",score:0},{text:"هندەک جارا هەست ب خەمگینیێ دکەم.",score:1},{text:"ئەزێ خەمگینم پتریا وەختی و نەشێم خۆ ژێ قورتال بکەم.",score:2},{text:"گەلەکێ خەمگینم و نەیێ کەیفخۆشم ب ڕێژەکا دژوار.",score:2},{text:"ئەز گەلەکێ خەمگینم و نەیێ کەیفخۆشم برێژەکا بلند تا وی ڕادەی من هێز نینە لبەرامبەر ب ڕاوستم.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٢. بێ هیڤی بوون:",o:[{text:"ئەز نە یێ بێهیڤیمە دەربارەی پاشەڕۆژێ.",score:0},{text:"هەست ب بێهیڤیبوونەکێ دکەم دەربارەی پاشەڕۆژێ.",score:1},{text:"هەستپێدکەم من چ ئارمانج نینن بجهبینم.",score:2},{text:"هەستپێدکەم نەشێم ژ ئاستەنگێن ژیانێ قورتال ببم.",score:2},{text:"هەستپێدکەم پاشەڕۆژا تاریە و چ جارا کارێن من بەرەڤ باش نا چن.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٣. نەسەرکەفتن:",o:[{text:"هەست پێ ناکەم کەسەکێ نەسەرکەفتیمە.",score:0},{text:"هەستپێدکەم کەسەکێ نەسەرکەفتیمە پتر ژ خەلکی.",score:1},{text:"هەستپێدکەم ئەوا من بدەستڤەئینای چ بهایێ خۆ نینە، و هەژی هندێ نینە هزر تێدا بکەم.",score:2},{text:"دەمێ بەرێخودانا ڕابردویێ خۆ دکەم ب تنێ ڕێزبەندیەکێ ژ وێنەیێن تێکچووی و نەسەرکەفتی دبینم.",score:2},{text:"هەستپێدکەم ب کێر چ تشتا ناهێم ب تایبەت لدەمێ هزر د خویایەتیا خۆ دا دکەم و ڕولێ من د ژیانێ دا، ئەرکێن خێزانێ، زاڕۆک ... هتد.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٤. نەڕازیبوون:",o:[{text:"چ تشت نینن ببنە ئەگەر یێ نەڕازیبم.",score:0},{text:"هندەک جاران هەستپێدکەم یێ بێزارم.",score:1},{text:"د نوکەدا گوهدانا وان تشتا ناکەم یێن دبوونە ژێدەرێ کەیفخۆشیا من.",score:2},{text:"ئەز نابینم چ تشت بشێن من ڕازیبکەن.",score:2},{text:"گەلەک یێ بێ ئومێدم دێ دەست ژ هەمی تشتا بەردەم.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٥. پەشێمانی:",o:[{text:"چ تشت نینن ببنە ئەگەر هەست ب پەشێمانیێ بکەم.",score:0},{text:"گەلەک جارا هەستپێدکەم یێ خرابم و من چ بها نینە.",score:1},{text:"هەستپێدکەم یێ گونەهبارم.",score:2},{text:"هەستپێدکەم گەلەکێ خرابم و یێ نەفرەتیمە.",score:2},{text:"هەستپێدکەم زێدە پەشێمان دبم و زێدە یێ نەفرەتیمە.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٦. سزادان:",o:[{text:"هەست پێ ناکەم دێ تووشی سزادانەکێ بم.",score:0},{text:"هەستپێدکەم دێ تشتەکێ خراب ڕویدەت.",score:1},{text:"هەستپێدکەم ئەز یێ دهێمە سزادان یان دێ هێمە سزادان.",score:2},{text:"هەستپێدکەم یێ ژ هەژیمە بهێمە سزادان.",score:2},{text:"من دڤێت بهێمە سزادان لسەر هەر خەلەتیەکا من کری.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٧. دەروهن و خۆیایەتی:",o:[{text:"هەست پێ ناکەم ب چ ڕەنگان تۆشی بێهیڤیبوونێ ببم.",score:0},{text:"ئەز نە یێ رازیمە ژ خۆیێ خۆ.",score:1},{text:"ئەزێ بێهیڤیبوویم ژ خۆیێ خۆ.",score:2},{text:"هەستپێدکەم ناخێ منێ پیسە.",score:2},{text:"کەربێن من ژ من ڤەدبن.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٨. لومەکرن:",o:[{text:"هەست پێ ناکەم ژ کەسێ یێ خرابتربم.",score:0},{text:"گەلەک ڕەخنا لخۆ دکەم دەما یێ لاواز بم یان دکەڤمە د خەلەتیەکێ دا.",score:1},{text:"خۆ لومە دکەم لسەر هەر خەلەتیکا دروست دبیت.",score:2},{text:"هەستپێدکەم ئەز یێ بەرپرسم لسەر هەر تشتەکێ خراب و نە دروست لدەمێ دهێتە ڕویدان.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٩. خۆشی برن ب ژیانێ:",o:[{text:"ئەز خۆشیێ ب ژیانێ دبەم هەر وەکی بەری نوکە من خۆشی ژێ وەردگرت.",score:0},{text:"ئەز هند خۆشیێ ب ژیانێ نا بەم هەر وەکی بەری نوکە من خۆشی ژێ وەردگرت.",score:1},{text:"دنوکەدا ئەز نەشێم خۆشیا دروست د چ تشتاند دا بدەستڤەبینم.",score:2},{text:"ب چ ڕەنگان خۆشیێ ژ چ تشتێن ژیانێ نابەم.",score:3}]},
+    {s:"main",risk:true,c:"پیڤەرێ بک",q:"١٠. هزرێن خۆ کوشتنێ:",o:[{text:"هزرناکەم خۆ بێشینم ب چ ڕەنگا.",score:0},{text:"هندەک جارا هزر بۆ من دروستدبن خۆ بێشینم، بەلێ ئەز بجهنائینم.",score:1},{text:"هەستپێدکەم یا ژ خرا باشتر بۆ خێزانا من ئەز یێ مری بم.",score:2},{text:"من پلانێت هەین خۆ بکوژم.",score:2},{text:"دێ خۆ کوژم ئەگەر شیام.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١١. گری:",o:[{text:"ناکەمە گری بێی ئەگەر.",score:0},{text:"پتر دکەمە گری ژ بەری نوکە.",score:1},{text:"هەر دکەمە گری و نەشێم ژ گریانێ ب ڕاوستم.",score:2},{text:"نەشێم بکەمە گری و من گەلەک حەز یا لسەر هەی.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٢. گرنگیدان:",o:[{text:"من گرنگیا دەوروبەرێن خۆ ژ دەست نەدایە.",score:0},{text:"کێمتر هەست ب گرنگیدانێ دکەم ژ بەری نوکە.",score:1},{text:"من گرنگیدان ژلایێ بارا پتریا کەسان ڤە یا ژ دەست دای.",score:2},{text:"من گرنگیدان ژلایێ هەمی کەسان ڤە یا ژ دەست دای.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٣. بڕیاردان:",o:[{text:"بڕیاردانێت من د کارێن من یێن جودا جودا د گونجاینە.",score:0},{text:"دنوکەا دا من کێمتر باوەری یا ب خۆ هەی د دانا بڕیارا دا.",score:1},{text:"گەلەک ب زەحمەت بڕیارا دەم.",score:2},{text:"ئەز نەشێم چ بڕیارا بدەم.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٤. وێنە و سیمایێ مرۆڤی:",o:[{text:"هەست پێ ناکەم سەر و سیمایێ من یێ کرێت بیت.",score:0},{text:"هەستپێدکەم مەزنترم ژ ژیێ خۆ.",score:1},{text:"هەستپێدکەم گوهۆڕینێت بەردەوام لدەڤ من ڕوویددەن و نە جهێ ڕازیبونێمە لدەڤ خەلکی.",score:2},{text:"هزردکەم وێنەیێ من یێ کرێتە و جهێ نە ڕازیبوونێیە.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٥. کارکرن:",o:[{text:"هەر ب وێ ڤیانێ کاردکەم یا من ل دەسپێکێ کاردکر.",score:0},{text:"ئەز پێدڤی وەستیانەکا زێدەترم ژ بۆ دەستنیشانکرنا کارەکێ نوی.",score:1},{text:"ئەز ب وێ ڤیانا دەستپێکێ کار ناکەم یا بەری نوکە من دکر.",score:2},{text:"دڤێت پتر گڤاشتنێ بدانمە سەر دەروونێ خۆ دا کاربکەم.",score:2},{text:"ب ئێک جاری ئەز نوکە نەشێم چ کارا بکەم.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٦. نڤستن:",o:[{text:"وەکی هەر جار باش دنڤم.",score:0},{text:"سپێدەهیان دەما ژ خەو ڕادبم یێ وەستیایمە و لەشێ منێ گرانە.",score:1},{text:"هەردەم زوی ژ خەو هشیاردبم و حەز دکەم بنڤمە ڤە.",score:2},{text:"زوی ڕادبم و نەشێم بنڤم پتر ژ ٥ دەمژمێران.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٧. ماندیبوون:",o:[{text:"هەست ب ماندیبوونێ ناکەم وەکی هەر جار.",score:0},{text:"بساناهی ماندی دبم پتر ژ بەری نوکە.",score:1},{text:"چ کار بکەم ماندی دبم.",score:2},{text:"هەست ب ماندیبوونەکا زێدە دکەم دەما کاردکەم.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٨. دل چوونا خوارنێ (شهية الطعام):",o:[{text:"دل چوونا من بۆ خوارنێ یا باشترە ژ بەری نوکە.",score:0},{text:"دل چوونا من بۆ خوارنێ یا باش نینە وەکی بەری نوکە.",score:1},{text:"دل چوونا من بۆ خوارنێ گەلەک یا خراب بووی.",score:2},{text:"من چ دل چوونا خوارنێ نە مایە.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"١٩. کێش:",o:[{text:"کێشا من نە هاتیە خوارێ لڤێ دویماهیێ.",score:0},{text:"ل ڤێ دویماهي کێشا من ٢ کیلوگراما هاتیە خوارێ.",score:1},{text:"ل ڤێ دویماهي کێشا من ٥ کیلوگراما هاتیە خوارێ.",score:2},{text:"ل ڤێ دویماهي کێشا من ٧ کیلوگراما هاتیە خوارێ.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٢٠. ساخلەمی:",o:[{text:"ساخلەمیا من یا باشە و یێ پێڤە مژیل نینم.",score:0},{text:"پتر هەست ب ئشانێت لاواز و تێکچوونێت گەدێ دکەم ژبەری نوکە.",score:1},{text:"ئەز گەلەک ب نەخۆشیێن خۆ ڤە یێ مژیلم نەشێم هزر د چ تشتێ دی دا بکەم.",score:2},{text:"ئەز هەست ب گەلەک نەخۆشیا دکەم دەربارەی ساخلەمیا خۆ.",score:3}]},
+    {s:"main",c:"پیڤەرێ بک",q:"٢١. سکس:",o:[{text:"من تێبینیا هندێ نەکریە گوهۆڕین کەفتبنە د حەزا من یا سکسی دا.",score:0},{text:"کێمتر گرنگیێ ددەمە سکسی ژ بەری نوکە.",score:1},{text:"گرنگیدانا من بۆ سکسی گەلەک کێمترە ژ بەری نوکە.",score:2},{text:"من حەزا سکسی یا ژ دەست دای.",score:3}]}
+  ],
+  eval(s){
+    if(s<=9)return{c:"#10b981",t:"خەمۆکیا گەلەک کێم (٠-٩)",d:"نیشانێن خەمۆکیێ گەلەک کێمن. ئەڤە دەستنیشانکرنا نەخوەشیێ نینە. بۆ هەلسەنگاندنەکا دروست سەرەدانا پسپۆرەکێ دەروونی بکە."};
+    if(s<=18)return{c:"#3b82f6",t:"خەمۆکیا سڤک (١٠-١٨)",d:"نیشانێن سڤک یێن خەمۆکیێ هەنە. ئەڤە دەستنیشانکرنا نەخوەشیێ نینە. بۆ هەلسەنگاندنەکا دروست سەرەدانا پسپۆرەکێ دەروونی بکە."};
+    if(s<=29)return{c:"#f59e0b",t:"خەمۆکیا ناڤنجی (١٩-٢٩)",d:"نیشانێن ناڤنجی یێن خەمۆکیێ هەنە. ئەڤە دەستنیشانکرنا نەخوەشیێ نینە. بۆ هەلسەنگاندنەکا دروست سەرەدانا پسپۆرەکێ دەروونی بکە."};
+    return{c:"#e11d48",t:"خەمۆکیا دژوار (٣٠-٦٣)",d:"نیشانێن دژوار یێن خەمۆکیێ هەنە. تکایە ب زووترین دەم سەرەدانا پسپۆرەکێ دەروونی بکە."};
+  },
+  refs:`<h4>📚 ژێدەر:</h4><p>پیڤەرێ بک یێ خەمۆکیێ (Beck Depression Inventory) — ژ پەرتووکەکا دەروونناسیێ.</p><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ نە مەرجە پرسیار یان سنوورێن خالان ژ وان هاتبنە وەرگرتن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>American Psychiatric Association (2022). <i>DSM-5-TR</i>: Major Depressive Disorder.</li><li>World Health Organization. <i>ICD-11</i>: 6A70-6A71 Depressive disorders — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Beck, A. T., et al. (1961). An inventory for measuring depression. <i>Archives of General Psychiatry</i>, 4, 561-571.</li><li>Beck, A. T., Rush, A. J., Shaw, B. F., &amp; Emery, G. (1979). <i>Cognitive Therapy of Depression</i>. Guilford.</li></ul>`
+},
+/* 11. Mobile */
+mobile:{
+  c:"#8b5cf6",icon:`<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>`,
+  tag:"١٢ پرسیار",
+  title:"ئالۆدەبوونا موبایلێ",
+  desc:"تاقیکرنەکا بچویک لسەر ڕەفتارێن تە دگەل موبایلێ.",
+  qBadge:"ئالۆدەبوونا موبایلێ",
+  qTitle:"تاقیکرن لسەر ئالۆدەبوونا موبایلێ",
+  qSub:"ڤێ تاقیکرنا بچویک بجهبینە دا تە وێنەیەکێ باش لسەر ڕەفتارێن خۆ هەبیت.",
+  max:48,
+  subs:{main:{name:"خالێن تە",max:48}},
+  qs:[
+    {s:"main",c:"موبایل",q:"١. چەند دەمژمێران تو موبایلا زیرەک بکاردئینی و بەرێخودانا تورێن جڤاکی دکەی؟",o:[{text:"ژ ٣ تا ٤ دەمژمێران.",score:4},{text:"ژ ٦ تا ٨ دەمژمێران.",score:3},{text:"بارا پتریا ڕۆژێ ئەز موبایلێ بکاردئینم.",score:2},{text:"بشەڤ و ڕۆژان بکاردئینم و بەرێخودانا ڤیدیویا و دویڤچوونا تورێن جڤاکی دکەم.",score:1}]},
+    {s:"main",c:"موبایل",q:"٢. ئەرێ بکارئینانا موبایلێ کارتێکرنێ ل خواندنا تە یان کار و ئارمانجێن تە کریە؟",o:[{text:"نەخێر، هەر تشتەکی وەختێ خۆ یێ هەی.",score:4},{text:"هندەک جارا.",score:3},{text:"بارا پتریا جارا.",score:2},{text:"گەلەک کارتێکرنا ل کار و ئارمانجێت من کرین.",score:1}]},
+    {s:"main",c:"موبایل",q:"٣. ئەرێ تو موبایلا زیرەک بکاردئینی لدەمێ دگەل هەڤالا یان خێزانێ کوم دبی؟",o:[{text:"نەخێر.",score:4},{text:"هندەک جارا.",score:3},{text:"دهندەک دەمان دا بکاردئینم.",score:2},{text:"دەمێ من خر بکارئینانا موبایلێ ڤە دبوریت.",score:1}]},
+    {s:"main",c:"موبایل",q:"٤. ئەرێ تو موبایلێ بکاردئینی ل دەمێ دناڤ ترومبێلێ دا؟",o:[{text:"نەخێر.",score:4},{text:"هندەک جارا.",score:3},{text:"بەلێ بکاردئینم هندەک جارا ژی لدەمێ هاژوتنێ دا.",score:2},{text:"بەلێ گەلەک بکاردئینم.",score:1}]},
+    {s:"main",c:"موبایل",q:"٥. ئەرێ تو تۆشی تێکچونێت خەوێ بوویە ژ ئەگەرێ بکارئینانا موبایلێ؟",o:[{text:"نەخێر.",score:4},{text:"کێم جارا.",score:3},{text:"هندەک ڕۆژا بێ خەوی لدەڤ من پەیدادبیت و کارتێکرنێ ل نڤستنا من دکەت.",score:2},{text:"بەلێ، ئەز یێ تۆشی تێکچونێت خەوێ بوویم چونکی نڤستنا من یا پارچە پارچە بووی.",score:1}]},
+    {s:"main",c:"موبایل",q:"٦. ئەرێ تو تۆشی نەئارامی دوودلیێ د بیی دەما موبایلا تە لدەڤ تە نە بیت؟",o:[{text:"نەخێر.",score:4},{text:"ب تنێ وی دەمێ ئەز پێدڤی د بمێ و لدەڤ من نە بیت.",score:3},{text:"هەتا ڕادەکی.",score:2},{text:"بەلێ گەلەک، هەست ب تنێ بوونێ دکەم و بێ گێول دبم.",score:1}]},
+    {s:"main",c:"موبایل",q:"٧. ئەرێ تو بەرێ خودانا موبایلێ دکەی کا دێ ل کیڤە ئنترنێت بوو تە ڤەبیت؟",o:[{text:"نەخێر.",score:4},{text:"ب تنێ وی دەمی دەما من کارەکێ بلەز هەبیت.",score:3},{text:"هندەک جاران.",score:2},{text:"ئەگەر دەمەکێ کورت ئنترنێت بهێتە ڤەبرین، نەئارام و دوودل دبم.",score:1}]},
+    {s:"main",c:"موبایل",q:"٨. ئەرێ جارەکێ تە پێکول کریە دەمێ بکارئینانا موبایلێ کێم بکەی؟",o:[{text:"نەخێر چونکی من مژیل ناکەت.",score:4},{text:"بەلێ وەدکەم دەما دزانم وەختێ من بێ مفا دبوریت.",score:3},{text:"هندەک جاران.",score:2},{text:"هەمی گاڤا، بەلێ بکارئینانا موبایلێ من ب خۆ ڕادکێشیت و کونترولا لسەر من کری.",score:1}]},
+    {s:"main",c:"موبایل",q:"٩. لدەمێ خوارنێ تو موبایلێ بکاردئینی؟",o:[{text:"نەخێر.",score:4},{text:"ب تنێ دەمێ کارەکێ گرنگ هەبیت.",score:3},{text:"هندەک جارا.",score:2},{text:"بەلێ هەردەم بکاردئینم.",score:1}]},
+    {s:"main",c:"موبایل",q:"١٠. ئەرێ تو موبایلا خۆ بەردەوام د گوهۆڕی و هەردەم حەسدکەی مودێلا ژ خرا نویتر تە هەبیت؟",o:[{text:"نەخێر وی دەمی دگوهۆڕم لدەمێ پێدڤی دبمێ.",score:4},{text:"هەر دوو سالا جارەکێ د گوهۆڕم.",score:3},{text:"سالێ جارەکێ د گوهۆڕم.",score:2},{text:"هەردەم د گوهۆڕم و لهیڤیێ دمینم کا کەنگی یا نوی دێ هێت دا ب گوهۆڕم.",score:1}]},
+    {s:"main",c:"موبایل",q:"١١. لدەمێ نڤستنێ موبایلا خۆ د هێلیە ڤەکری و هەر برەخ جهێ نڤستنا تە ڤە بیت؟",o:[{text:"نەخێر، بۆ من گرنگ نینە برەخ من ڤە بیت یان نە.",score:4},{text:"گەلەک کێم، ب تنێ دەما کارەکێ گرنگ بیت.",score:3},{text:"هندەک جارا.",score:2},{text:"بەلێ گەلەک جارا.",score:1}]},
+    {s:"main",c:"موبایل",q:"١٢. ئەرێ وەختەکێ درێژ دبوریت و تە ئاگەهـ ژ وەختی نەبیت ژ ئەگەرێ بکارئینانا موبایلێ؟",o:[{text:"نەخێر.",score:4},{text:"کێم جارا.",score:3},{text:"هندەک جارا.",score:2},{text:"بەلێ هەردەم.",score:1}]}
+  ],
+  eval(s){
+    if(s<=23)return{c:"#e11d48",t:"ئالۆدەبوونا موبایلێ (١٢-٢٣)",d:"ئالۆدەبوونا موبایلێ یا ل دەڤ تە پەیدابووی. ئەڤ چەندە ژی دێ کارتێکرنێ ل ژیانا تە و بەرپرسیاریا وان پەیوەندیا کەت ئەوێن ل دەوروبەرێن تە. دڤێت تو پتر گرنگیێ بدەیە وان کەسێن دەوروبەرێن تە و وێ ژیانا تو دناڤ دا دژی. دڤێت ب ڕژدی لسەر خۆ کار بکەی و هاریکاریا خۆ بکەی و بەرەڤ کەسەکێ تایبەتمەند د ڤی بواری دا بچی."};
+    if(s<=35)return{c:"#f59e0b",t:"نێزیکی ئالۆدەبوونێ (٢٤-٣٥)",d:"تو گەلەک یێ نێزیکی بەرەڤ ئالۆدەبوونێ بچی. پێدڤیە تو ڕێکخستنەکێ بێخیە د وەختێ خۆ دا و پتر هشیاری ژیانا خۆ بی. دڤێت بکارئینانا موبایلێ کێمتر لێ بکەی و سنۆرەکی بۆ ڤێ ڕەفتارا خۆ بدانی دا کو دەرباز نە بیە دناڤ ڤێ ئالۆدەبوونێ دا."};
+    return{c:"#10b981",t:"بکارئینانا ئاسایی (٣٦-٤٨)",d:"بشێوەکێ ئاسایی تو موبایلێ بکاردئینی. دڤێت هەردەم گەلەک یێ هشیاری وەختێ خۆ بی و پتر کار بکەی ل دۆر ڕێکخستنا وەختێ خۆ و کێمکرنا بکارئینانا موبایلێ، و دیسان دڤێت ببیە ڕێنیشاندەرەک بۆ وان کەسان یێن گەلەک موبایلێ بکار دئینن."};
+  },
+  refs:`<h4>📚 ژێدەر:</h4><p>تاقیکرن لسەر ئالۆدەبوونا موبایلێ — ژ پەرتووکەکا دەروونناسیێ.</p><h4 style="margin-top:12px">📖 ژێدەرێن زانستی:</h4><p>ئەڤ ژێدەرە ل سەر بابەتێ تاقیکرنێ نە؛ پرسیار و سنوورێن خالان ژ پەرتووکا دەروونناسیێ نە. ئالۆدەبوونا موبایلێ وەک نەخوەشیەکا سەربخوە د DSM-5-TR و ICD-11 دا نەهاتیە ناڤکرن.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>World Health Organization. <i>ICD-11</i>: 6C5Y Other specified disorders due to addictive behaviours — <a href="https://icd.who.int" target="_blank" rel="noopener">icd.who.int</a></li><li>Kwon, M., et al. (2013). Development and validation of a Smartphone Addiction Scale (SAS). <i>PLoS ONE</i>, 8(2), e56936.</li><li>Billieux, J., et al. (2015). Can disordered mobile phone use be considered a behavioral addiction? <i>Current Addiction Reports</i>, 2, 156-162.</li><li>Young, K. S. (1998). <i>Caught in the Net</i>. Wiley.</li></ul>`
 }
 };
 
 /* Tests Logic */
-let curTest=null,qi=0,ts=0,ss={};
+let curTest=null,qi=0,ts=0,ss={},risk=false;
 function renderTestsMenu(){
   const g=$('#testGrid');
   g.innerHTML=Object.entries(DB).map(([k,t],i)=>`
@@ -969,7 +1044,7 @@ function renderTestsMenu(){
 }
 function startTest(k){
   curTest=k;const t=DB[k];
-  qi=0;ts=0;ss={};for(let x in t.subs)ss[x]=0;
+  risk=false;qi=0;ts=0;ss={};for(let x in t.subs)ss[x]=0;
   document.documentElement.style.setProperty('--c',t.c);
   $('#qTitleBar').textContent=t.title;
   $('#qBadge').textContent=t.qBadge;
@@ -992,6 +1067,7 @@ function loadQ(){
     b.innerHTML=`<span>${o.text}</span><span class="dot"></span>`;
     b.onclick=()=>{
       tone(520,.06,'triangle',.08);
+      if(q.risk)risk=o.score>0;
       ts+=o.score;if(q.s&&ss.hasOwnProperty(q.s))ss[q.s]+=o.score;
       qi++;
       if(qi<t.qs.length)loadQ();
@@ -1001,7 +1077,8 @@ function loadQ(){
   });
 }
 function showTestResult(){
-  const t=DB[curTest],ev=t.eval(ts);
+  const t=DB[curTest];let ev=t.eval(ts);
+  if(risk)ev={c:"#e11d48",t:"پێدڤی ب هاریکاریێ هەیە",d:"نمرەیا تە ب تنێ هەمی تشتی ناێژیت. بەرسڤا تە یا پرسیارا ١٠ گرنگە، تکایە دگەل پسپۆرەکێ دەروونی باخڤە."};
   S.tests[curTest]=true;persist();
   document.documentElement.style.setProperty('--c',ev.c);
   const pct=Math.min(100,(ts/t.max)*100);
@@ -1024,9 +1101,10 @@ function showTestResult(){
     sc.appendChild(d);
   }
   $('#refs').innerHTML=t.refs;
-  SFX.win();
-  setTimeout(()=>confetti(140),180);
+  $('#crisis').style.display=risk?'block':'none';
+  if(!t.noParty){SFX.win();setTimeout(()=>confetti(140),180)}
   show('test-result');
+  $('#test-result').scrollTop=0;
 }
 
 $('#testGrid').onclick=e=>{const c=e.target.closest('.card');if(c){SFX.click();startTest(c.dataset.k)}};
