@@ -331,6 +331,43 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 #brInfo .sub{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;opacity:1}
 #brInfo .sub button{border:1px solid var(--ib-border);background:var(--ib-bg);color:var(--txt);border-radius:14px;padding:6px 10px;font-family:inherit;font-size:12px;cursor:pointer}
 .brRefs{font-size:11px;margin:12px 0 20px;opacity:.8;line-height:1.9}.brRefs a{display:block;color:inherit;direction:ltr;text-align:left}
+
+.acc{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.acItem{border:1px solid var(--card-border);border-radius:18px;background:var(--glass);overflow:hidden;transition:border-color .3s,box-shadow .3s;animation:acIn .45s var(--d) both}
+@keyframes acIn{from{opacity:0;transform:translateY(12px)}}
+.acItem>button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--txt);font-family:inherit;font-size:14px;font-weight:700;text-align:right;padding:10px;cursor:pointer}
+.acItem>button span{flex:1}
+.acItem i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#fff;background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 3px 12px #ec489966;transition:transform .4s}
+.acItem:nth-child(2) i{background:linear-gradient(135deg,#06b6d4,#3b82f6)}.acItem:nth-child(3) i{background:linear-gradient(135deg,#f59e0b,#ef4444)}.acItem:nth-child(4) i{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.acItem em{font-style:normal;font-size:18px;transition:transform .35s}
+.acBody{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s,visibility .4s}.acBody>div{overflow:hidden;min-height:0}
+.acIn{padding:0 14px 12px;line-height:1.9}
+.acItem.open{border-color:#ec4899;box-shadow:0 6px 22px #8b5cf655}
+.acItem.open .acBody{grid-template-rows:1fr;visibility:visible}.acItem.open i{transform:scale(1.15) rotate(360deg)}.acItem.open em{transform:rotate(45deg)}
+.fxTabs{display:flex;gap:6px;margin-bottom:10px}
+.fxTabs button,#fxChips button,.fxQ button,.fxBtn{border:1px solid var(--ib-border);background:var(--ib-bg);color:var(--txt);border-radius:18px;padding:9px 11px;font-family:inherit;font-size:12px;cursor:pointer}
+.fxTabs button{flex:1}
+.fxTabs button.on,#fxChips button.on,.fxBtn{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-color:transparent}
+#fxChips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.fxStage{border-radius:24px;border:1px solid var(--card-border);background:radial-gradient(circle at 20% 20%,#ff4fa366,transparent 55%),radial-gradient(circle at 85% 30%,#22d3ee66,transparent 55%),#241a5e;padding:6px;direction:ltr}
+.fxStage svg{display:block;width:100%;height:auto}
+.fxUp{animation:fxUp 1s ease-in-out infinite alternate}.fxDn{animation:fxDn 2.4s ease-in-out infinite alternate}
+.fxFloat{animation:fxFl 3s ease-in-out infinite alternate}
+@keyframes fxUp{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 9px #ff5a5a)}}
+@keyframes fxDn{from{opacity:.9}to{opacity:.35}}
+@keyframes fxFl{to{transform:translateY(-6px)}}
+.fxBox{text-align:right;line-height:1.9;font-size:14px;background:var(--glass);border:1px solid var(--card-border);border-right:4px solid var(--c,#8b5cf6);border-radius:18px;padding:14px;margin-top:10px}
+.fxBox h3{margin:0 0 4px;font-size:17px}.fxBox h4{margin:10px 0 2px;font-size:13px;opacity:.75}.fxBox ul{margin:0;padding-right:18px}
+.fxQ button{display:block;width:100%;text-align:right;margin-top:7px;font-size:13px}
+.fxQ button.ok{background:#059669;color:#fff}.fxQ button.no{background:#e11d48;color:#fff}
+.fxRefs{font-size:11px;margin-top:14px;line-height:2}.fxRefs a,.fxRefs span{display:block;color:inherit;direction:ltr;text-align:left}
+.fxNote{font-size:11px;opacity:.65;text-align:center;margin:10px 0 20px;line-height:1.8}
+
+.fx3d{position:relative;height:330px;border-radius:24px;overflow:hidden;border:1px solid var(--card-border);direction:ltr;background:radial-gradient(circle at 18% 22%,#ff4fa399,transparent 50%),radial-gradient(circle at 85% 18%,#22d3ee99,transparent 48%),radial-gradient(circle at 70% 95%,#8b5cf699,transparent 55%),#1a1150}
+.fx3d #brCv{position:absolute;inset:0}
+.fx3d #brLabels{position:absolute;inset:0;pointer-events:none}
+.fx3d #brLabels span{position:absolute;transform:translate(-50%,-50%);border:1.5px solid;color:#fff;border-radius:14px;padding:2px 9px;font-size:11px;white-space:nowrap;direction:rtl}
+.fx3d b{position:absolute;left:12px;bottom:8px;font-size:40px;z-index:2;animation:fxFl 2s ease-in-out infinite alternate;pointer-events:none}
 </style>
 </head>
 <body>
@@ -378,12 +415,12 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
           <div class="tagline">هزر و IQ</div>
         </div>
       </div>
-      <div class="card hero" id="brCard" style="--c:#06b6d4">
+      <div class="card hero" id="mindCard" style="--c:#06b6d4">
         <div class="ic">🧠</div>
         <div class="txt">
           <b>مێشک و دەروون</b>
-          <small>مێشک و لەش ب 3D و 360°: پل، دەمار، هۆرمون و کارێن وان</small>
-          <div class="tagline">3D · 360°</div>
+          <small>مێشک ب 3D، و کارتێکرنێن دەروونی ل سەر مێشکی</small>
+          <div class="tagline">3D و فێربوون</div>
         </div>
       </div>
     </div>
@@ -402,7 +439,7 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
   <section class="screen" id="brain">
     <div class="hdr">
       <div class="hdr-left"><button class="ib" id="brBack" title="زڤڕین">➜</button></div>
-      <div class="hdr-center"><div class="brand grad">مێشک و دەروون</div><div class="sub-txt">3D · 360°</div></div>
+      <div class="hdr-center"><div class="brand grad">مێشک</div><div class="sub-txt">3D · 360°</div></div>
       <div class="hdr-right"><button class="ib" id="brSpin" title="زڤڕاندن">🔄</button></div>
     </div>
     <div class="brTabs"><button data-v="body">🧍 لەش</button><button data-v="brain">🧠 چوار پل</button><button data-v="hemi">⇆ دوو لا</button><button data-v="deep">🔬 ناڤەوە</button></div>
@@ -420,6 +457,42 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
       <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3181995" target="_blank" rel="noopener noreferrer">PMC: Hemispheric asymmetry</a>
       <small>مۆدێل بۆ فێربوونێ سادەکریە و نە ب پیڤانێن پزیشکی یە. گەلەک کار ب هەڤکاریا چەند پارچەیان دهێنە کرن.</small>
     </div>
+  </section>
+
+  <!-- Mind menu -->
+  <section class="screen" id="mind">
+    <div class="hdr">
+      <div class="hdr-left"><button class="ib" id="mindBack" title="زڤڕین">➜</button></div>
+      <div class="hdr-center"><div class="brand grad">مێشک و دەروون</div><div class="sub-txt">BRAIN &amp; MIND</div></div>
+      <div class="hdr-right"></div>
+    </div>
+    <p class="sub">بەشەکێ هەلبژێرە</p>
+    <div class="grid">
+      <div class="card hero" id="brCard" style="--c:#06b6d4"><div class="ic">🧠</div><div class="txt"><b>مێشک</b><small>مێشک و لەش ب 3D: پل، دوو لا، دەمار و هۆرمون</small><div class="tagline">3D · 360°</div></div></div>
+      <div class="card hero" id="fxmCard" style="--c:#f472b6"><div class="ic">⚡</div><div class="txt"><b>کارتێکرنێن دەروونی ل سەر مێشکی</b><small>فشار، تووڕەیی، خەو، مۆبایل، کەیفخوشی، فێربوون و ڕیتمێ ڕۆژانە</small><div class="tagline">هەست و ڕەفتار</div></div></div>
+    </div>
+  </section>
+
+  <!-- Mind effects -->
+  <section class="screen" id="fxm">
+    <div class="hdr">
+      <div class="hdr-left"><button class="ib" id="fxmBack" title="زڤڕین">➜</button></div>
+      <div class="hdr-center"><div class="brand grad">کارتێکرنێن دەروونی</div><div class="sub-txt">ل سەر مێشکی</div></div>
+      <div class="hdr-right"></div>
+    </div>
+    <div class="fxTabs"><button data-t="st" class="on">🎭 حالەت</button><button data-t="qz">❓ پسیار</button><button data-t="ry">⏱ ڕیتمێ ڕۆژانە</button></div>
+    <div id="fxBody"></div>
+    <details class="fxRefs"><summary>📖 ژێدەرێن زانستی</summary>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/19455173/" target="_blank" rel="noopener noreferrer">Arnsten (2009). Stress and prefrontal cortex. Nat Rev Neurosci</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/17293859/" target="_blank" rel="noopener noreferrer">Yoo et al. (2007). Memory without sleep. Nat Neurosci</a>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6143346" target="_blank" rel="noopener noreferrer">Krause et al. (2017). The sleep-deprived human brain</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/35961314/" target="_blank" rel="noopener noreferrer">Wiehler et al. (2022). Cognitive work and glutamate. Curr Biol</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/26979438/" target="_blank" rel="noopener noreferrer">Danckert &amp; Merrifield. Boredom and default mode network</a>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3311131" target="_blank" rel="noopener noreferrer">Exercise, learning and brain plasticity (review)</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/25950633/" target="_blank" rel="noopener noreferrer">Berridge &amp; Kringelbach (2015). Pleasure systems in the brain. Neuron</a>
+      <span>Chang et al. (2015). Light-emitting eReaders and sleep. PNAS 112(4):1232-1237.</span>
+    </details>
+    <p class="fxNote">وێنە سادەکری نە: هەر هەستەک گەلەک پارچەیێن مێشکی پێکڤە بکاردئینیت. ئەڤە دەستنیشانکرنا پزیشکی نینە.</p>
   </section>
 
   <!-- Tests Menu -->
@@ -1235,6 +1308,117 @@ eq:{
     return{c:"#10b981",t:"زیرەکیا سۆزداری یا بلند",d:"تو هەستێن خوە و خەلکی باش تێدگەهی و دشێی ب ڕەنگەکێ باش سەرەدەریێ دگەل بکەی."};
   },
   refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/emotional-intelligence-test" target="_blank" rel="noopener">Arab Therapy: emotional intelligence test</a></li><li>Salovey, P., &amp; Mayer, J. D. (1990). Emotional intelligence. <i>Imagination, Cognition and Personality</i>, 9(3), 185-211. <a href="https://doi.org/10.2190/DUGG-P24E-52WK-6CDG" target="_blank" rel="noopener">DOI</a></li><li>O'Connor, P. J., Hill, A., Kaya, M., &amp; Martin, B. (2019). The measurement of emotional intelligence: A critical review. <i>Frontiers in Psychology</i>, 10, 1116.</li><li>Goleman, D. (1995). <i>Emotional Intelligence</i>. Bantam Books.</li></ul>`
+},
+/* 15. Love */
+love:{
+  c:"#f43f5e",icon:`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/><path d="M8.5 11h2l1.5-2.5 1.5 5 1-2.5h1.5"/></svg>`,
+  tag:"١٢ پرسیار",
+  title:"تاقیکرنا حەژێکرنێ",
+  desc:"ئایا حەزلێکرنە، هەڤالینییە، یان ڤیانە؟",
+  qBadge:"تاقیکرنا حەژێکرنێ",
+  qTitle:"تاقیکرنا حەژێکرنێ",
+  qSub:"کەسەکێ دیارکری بینە بیرا خوە و بەرسڤا نێزیکترین هەلبژێرە.",
+  max:36,
+  subs:{},
+  qs:[
+ {c:"ڤیان",q:"١. دەمێ د پەیوەندیێ دا نەبی دگەل وی کەسی، تو:",o:[{text:"زۆر هزرێ تێدا ناکەی.",score:1},{text:"جاران هزرێ تێدا دکەی، ل دویڤ رويدانين ڕۆژا تە.",score:2},{text:"نەشێی خۆ ژ هزرکرنێ د وی دا بگری.",score:3}]},
+ {c:"ڤیان",q:"٢. هەستێ تە دێ چەوا بیت ئەگەر ئەڤ کەسە دوور بکەڤیت و پەیوەندیا تە دگەل وی نەمینیت؟",o:[{text:"زۆر دلى خۆ پێ تەنگ ناکەم.",score:1},{text:"دێ بۆ ماوەکێ خەمگین بم، لێ دێ دەرکەڤم و ژ بیر کەم.",score:2},{text:"دێ تێک چم، نەشێم ژیانا خۆ بێی وی بینم.",score:3}]},
+ {c:"ڤیان",q:"٣. هەستێ تە چەوایە دەمێ ل نێزیک وی دبی؟",o:[{text:"بێزار د بم دەمێ دەمەکێ درێژ پێکڤە دبورینین.",score:1},{text:"هەست ب ئارامیێ دکەم وەکی دەمێ دگەل هەر هەڤالەکێ خۆ یێ دی.",score:2},{text:"گەلەک کەیفخۆش د بم و هەست دکەم وەکی خۆ یێ ڕاستەقینەمە.",score:3}]},
+ {c:"ڤیان",q:"٤. چەوا سەرەدەریێ دکەی دەمێ نه خوشى یان ئاریشەک د ناڤبەرا هەوە دا چێدبیت؟",o:[{text:"گوهداریا بۆچوونا وی ناکەم، ئەز هەردەم د هەمی حالەتان دا یێ ڕاستم.",score:1},{text:"دبیت کێمەکێ توره بم و ئاخفتنێن «نەخۆش» بێژم، لێ د دوماهیێ دا دێ بزاڤا چارەکرنا ئاریشێ کەم.",score:2},{text:"دێ گەنگەشێ کەم و دێ یێ هشیار بم د ئاخفتنا خۆ دا؛من نه ڤيت  ئاخفتنەکێ بێژم کو پاشى پەشێمان ببم.",score:3}]},
+ {c:"ڤیان",q:"٥. ئەرێ کەیفخۆشیا وی کەسی بۆ تە یا گرنگە؟",o:[{text:"کەیفخۆشیا وی بتنی پەیوەندی ب وی ڤە هەیە، ئەز بتنێ گرنگیێ ب کەیفخۆشیا خۆ ددەم.",score:1},{text:"گرنگیێ ب کەیفخۆشیا وی ددەم وەکی گرنگیدانا من ب هەر کەسەکێ دی یێ دەوروبەرێ من.",score:2},{text:"کەیفخۆشیا وی هەمی تشتە بۆ من و هیڤیدارم هەردەم یێ کەیفخۆش بیت.",score:3}]},
+ {c:"ڤیان",q:"٦. دەمێ هزر د پاشەرۆژا خۆ دا دکەی، دێ ئەڤ کەسە د وێ دا بیت؟",o:[{text:"نە، خۆ د وێ یەکێ دا نابینم کو پەیوەندیا مە بۆ دەمەکێ درێژ بمینیت.",score:1},{text:"دبیت وەکی کەسەکێ نێزیک یان ژ ناسیاران، نە پتر.",score:2},{text:"بێگومان، دێ ببیتە پشکەکا گرنگ و سەرەکی ژ پاشەرۆژا من.",score:3}]},
+ {c:"ڤیان",q:"٧. کارتێکرنا ڤی کەسی ل سەر ژیانا تە چیە؟",o:[{text:"کارتێکرنەکا زۆر ل سەر ژیانا من نینە.",score:1},{text:"حەز ژ هەبوونا وی دکەم د ژیانا من دا، و جاران هندەک تەحەددیان بۆ من چێدکەت.",score:2},{text:"هەست ب ئارامیەکا مەزن دکەم ژبەر هەبوونا وی، هاریکاریا من دکەت بۆ پێشکەفتن و سەرکەفتنێ.",score:3}]},
+ {c:"ڤیان",q:"٨. چەند حەز دکەی دەنگوباس و بویەرێن ڕۆژا خۆ دگەل وی به حس بکەی؟",o:[{text:"د پتریا جاران دا چ تشتان دگەل وی به حس ناکەم.",score:1},{text:"دگەل وی به حس دکەم، لێ نە ئەو ئێکەم کەسە کو پێ بزانیت.",score:2},{text:"دێ ببیتە ئێکەم کەس کو هەمی تشتێن ب سەرێ من دهێن پێ بێژم.",score:3}]},
+ {c:"ڤیان",q:"٩. دەمێ ئەڤ کەسە خەلەتیەکێ یان پەشێمانیەکێ ژ بەرێ دگەل تە به حس دکەت، بەرسڤا تە چیە؟",o:[{text:"پسیار دکەم بۆچی دگەل من به حس دکەت، پێ باشترە پەیوەندیا مە یا کویر نەبیت.",score:1},{text:"گوهداریا وی دکەم، لێ دبیت هەست و هزرێن من ل سەر وی بگوهۆڕێن.",score:2},{text:"گوهداریا وی دکەم و پشتەڤانیا وی دکەم، چونکی چ تشتێ چێبووی هەستێ من یێ بەرامبەر وی ناگوهۆڕیت.",score:3}]},
+ {c:"ڤیان",q:"١٠. ئەگەر وی کەسی داخواز ژ تە کر قوربانیێ بدەی یان هاریکاریا وی بکەی، دێ چ کەی؟",o:[{text:"چ جاران هاریکاریا وی ناکەم و قوربانیێ ژ بۆ وی نادەم.",score:1},{text:"دبیت کێمەکێ هاریکاریا وی بکەم، لێ چ جاران قوربانیێ نادەم.",score:2},{text:"دێ ئێکسەر ڕازی بم، ئەز پشتەڤانیا وی دکەم و باوەرم دێ پشتەڤانیا من کەت.",score:3}]},
+ {c:"ڤیان",q:"١١. تو چەوا هەستێن خۆ یێن بەرامبەر ڤی کەسی وەسف دکەی؟",o:[{text:"چ ڕاکێشانەکا جەستەیی د ناڤبەرا مە دا نینە ب چ ڕەنگەکێ.",score:1},{text:"هندەک ڕاکێشان د ناڤبەرا مە دا هەیە، لێ حەز ناکەم پەیوەندی پتر پێش بکەڤیت.",score:2},{text:"ڕاکێشانا د ناڤبەرا مە دا گەلەک یا مەزنە ژ هەمی لایەکێ ڤە.",score:3}]},
+ {c:"ڤیان",q:"١٢. د وی دەمێ تو نیاسی یان دگەل ڤی کەسی بوی، هەستێن تە چەوا گوهۆڕین؟",o:[{text:"هەر چەند دەمەکێ درێژتر دگەل وی ببورینم، هەستێن من یێن بەرامبەر وی کێمتر لێ دهێن.",score:1},{text:"هەستێن من یێن بەرامبەر وی ب چ ڕەنگەکێ نەگوهۆڕینە.",score:2},{text:"هەر چەند دەمەکێ درێژتر دگەل وی ببورینم، هەستێن من زێدەتر لێ دهێن.",score:3}]}
+  ],
+  eval(s){
+    if(s<=19)return{c:"#3b82f6",t:"پەیوەندییەکا سڤک",d:"ل دیڤ بەرسڤێن تە، هەستێن تە بەرامبەر ڤی کەسی نوکە نە د کویرن. دبیت ناسیاری یان حەزلێکرنەکا دەمی بیت."};
+    if(s<=27)return{c:"#f59e0b",t:"حەزلێکرن و نێزیکی",d:"تو گرنگیێ ددەیە ڤی کەسی و حەز ژ هەبوونا وی دکەی، بەلێ هێشتا گەلەک نە کویرە. دەم و ناسینا زێدەتر دێ دیار کەت کا دێ بەرەڤ کیڤە چیت."};
+    return{c:"#e11d48",t:"ڤیانەکا بهێز",d:"بەرسڤێن تە نیشانا نێزیکی، پێگیری و ڤیانەکا بهێز ددەن. ڤیانا ساخلەم ڕێزگرتن و ئازادیا هەردوو لایان دپارێزیت. ئەگەر تو هەست دکەی بێی وی نەشێی بژی یان ئەڤ هەستە تە دئێشینیت، دگەل پسپۆرەکێ دەروونی باخڤە."};
+  },
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی. ئەنجام نەشێت بڕیارێ ل سەر پەیوەندیا تە بدەت. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/love" target="_blank" rel="noopener">Arab Therapy: love test</a></li><li>Sternberg, R. J. (1986). A triangular theory of love. <i>Psychological Review</i>, 93(2), 119-135. <a href="https://doi.org/10.1037/0033-295X.93.2.119" target="_blank" rel="noopener">DOI</a></li><li>Rubin, Z. (1970). Measurement of romantic love. <i>Journal of Personality and Social Psychology</i>, 16(2), 265-273. <a href="https://doi.org/10.1037/h0029841" target="_blank" rel="noopener">DOI</a></li><li>Hatfield, E., &amp; Sprecher, S. (1986). Measuring passionate love in intimate relations. <i>Journal of Adolescence</i>, 9(4), 383-410.</li></ul>`
+},
+/* 16. Childhood trauma */
+trauma:{
+  c:"#8b5cf6",icon:`<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 8l-2 4h4l-2 4"/></svg>`,
+  tag:"١٤ پرسیار",
+  title:"تاقیکرنا تراومایێن زارۆکینیێ",
+  desc:"کا سەرهاتیێن زارۆکینیێ هێشتا کارتێکرنێ ل تە دکەن؟",
+  qBadge:"تراومایێن زارۆکینیێ",
+  qTitle:"تاقیکرنا تراومایێن زارۆکینیێ",
+  qSub:"ب هێمنی بەرسڤ بدە. ئەگەر پرسیارەکێ تە نەئارام کر، دشێی ڕاوەستی.",
+  max:42,
+  subs:{},
+  noParty:true,
+  qs:[
+ {c:"زارۆکینی",q:"١. ما تو دشێی گەلەک ژ بیرەوەریێن خۆش یێن زارۆکینیێ ب بیرا خۆ بینییەڤە؟",o:[{text:"چ تشت ناهێتە بیرا من",score:3},{text:"کێمەکێ، لێ نە گەلەک",score:2},{text:"بەلێ، گەلەک بیرەوەری هەنە",score:1},{text:"بێگومان! ئەز گەلەکا ژ وان ب بیرا خۆ دئینم",score:0}]},
+ {c:"زارۆکینی",q:"٢. ما تو هەست دکەی کو ب شێوەیەکێ بەردەوام ژ واقعیەتێ جودا دبی (دچییە د خەیالێ دا)؟",o:[{text:"هەردەم ژ ڕویێ هزری ڤە ژ واقعیەتێ جودا دبم",score:3},{text:"پتریا جاران ژ واقعیەتا خۆ جودا دبم",score:2},{text:"جاران، لێ نە ب شێوەیەکێ بەردەوام",score:1},{text:"نە، ب دەگمەن ژ ڕویێ هزری ڤە ژ واقعیەتێ جودا دبم",score:0}]},
+ {c:"زارۆکینی",q:"٣. ما فشار و ماندیبوون هەستەکێ بەربەلاڤە د ژیانا تە یا ڕۆژانە دا؟",o:[{text:"بێگومان، ب هەمی شێوەیەکێ وەسایە",score:3},{text:"پتریا جاران، بەلکو د حەفتیێ دا ڕۆژەکێ بێهنێ بدەم",score:2},{text:"جاران تووشی فشارەکا دژوار دبم، لێ نە ب بەردەوامی",score:1},{text:"کێم هەست ب فشارێ یان ماندیبوونێ دکەم",score:0}]},
+ {c:"زارۆکینی",q:"٤. ما تو د کونترۆلکرنا هەستێن خۆ دا تووشی ئاستەنگیێ دبی؟",o:[{text:"هەردەم، وەکی ئەز د ململانێیەکێ دا بم دگەل هەستێن خۆ",score:3},{text:"جاران د ڕێکخستنا هەستێن خۆ دا زەحمەتیێ دبینم",score:2},{text:"بتنێ د هندەک هەلویستان دا، نە ب شێوەیەکێ بەردەوام",score:1},{text:"نە، ب هیچ شێوەیەکێ ئەڤ ئاریشە نینە",score:0}]},
+ {c:"زارۆکینی",q:"٥. ما تو د پاراستنا هەڤالینیێ دا بۆ دەمێن درێژ زەحمەتیێ دبینییەڤە؟",o:[{text:"بەلێ، هەڤالینیێن من بۆ دەمەکێ درێژ نامینن",score:3},{text:"بتنێ ئێک یان دو هەڤالینیێن درێژ یێن من هەین",score:2},{text:"هندەک هەڤالێن من ژ دەست داینە، لێ نە گەلەک",score:1},{text:"ب هیچ شێوەیەکێ! ئەز د پاراستنا هەڤالینیێن خۆ دا گەلەک یێ سەرکەفتیمە",score:0}]},
+ {c:"زارۆکینی",q:"٦. ما تو ب شێوەیەکێ مەزن هەست ب دڵەڕاوکێیێ دکەی؟",o:[{text:"هەردەم، نەشێم ڕۆژەکێ ب بیرا خۆ بینم کو دڵەڕاوکێ نەبووبیت",score:3},{text:"بەلێ، پتریا دەمێن من دڵەڕاوکێ دگەل دا یە",score:2},{text:"جاران، لێ نە ب شێوەیەکێ مەزن",score:1},{text:"نە، کێم هەست ب دڵەڕاوکێیێ دکەم",score:0}]},
+ {c:"زارۆکینی",q:"٧. ما تو د بەشدارکرنا هەستێن خۆ دگەل کەسێن دی دا زەحمەتیێ دبینییەڤە؟",o:[{text:"بێگومان، ئەڤە بۆ من ململانێیەکا ڕاستەقینەیە",score:3},{text:"جاران بەشدار دکەم، لێ هەست ب ئارامیێ ناکەم",score:2},{text:"ب گشتی باش سەرەدەریێ دگەل بەشدارکرنا هەستێن خۆ دکەم",score:1},{text:"نە، ب ساناهی دشێم هەستێن خۆ بۆ کەسێن دی دیار بکەم",score:0}]},
+ {c:"زارۆکینی",q:"٨. چەند جاران تو گومان دکەی کو خەلک ب شێوەیەکێ نەرێنی هزر د تە دا دکەن؟",o:[{text:"ب شێوەیەکێ گشتی هەردەم",score:3},{text:"جاران، کێم ئەنجامەکێ ئەرێنی دئینمە بەر چاڤێن خۆ",score:2},{text:"کێمەکێ، و نە ژ لایێ وان کەسان ڤە کو گرنگیێ پێ ددەم",score:1},{text:"کێم، ب ڕاستی گرنگیێ نادەمێ کا چ کەسەک چ هزر د من دا دکەت",score:0}]},
+ {c:"زارۆکینی",q:"٩. ما تو گومانێ د شیانێن خۆ یێن کەسی دا دکەی؟",o:[{text:"هەردەم، گومانکرن ژ خودێ خو د ژیانا من دا یا بەربەلاڤە",score:3},{text:"پتریا جاران، یا زەحمەتە ل سەر من باوەری ب خۆ بینم",score:2},{text:"نە گەلەک، ب ساناهی دشێم گومانان ژ خۆ دویر بێخم",score:1},{text:"نە، باوەریەکا تەمام ب وی تشتی هەیە کو ئەز بشێم ئەنجام بدەم",score:0}]},
+ {c:"زارۆکینی",q:"١٠. ما د زارۆکینییا خۆ دا تو ژ وێ چەندێ دترسیای کو سزایەکێ دژوار بهێییە دان؟",o:[{text:"بەلێ، ئەو ترسەکێ بەردەوام بوو بۆ من",score:3},{text:"پتریا دەمێن من ژ وێ چەندێ دترسام",score:2},{text:"جاران، لێ نە ب شێوەیەکێ هەردەمی",score:1},{text:"نە، ب هیچ شێوەیەکێ نەترساینە",score:0}]},
+ {c:"زارۆکینی",q:"١١. پا گەلەک شەڤان ب هشیاری دمینییە ل سەر پشتێ؟",o:[{text:"بەلێ، دزڤڕم و بۆ دەمژمێرێن درێژ هزر دکەم.",score:3},{text:"هندەک جاران، هندەک شەڤ ژ یێن دی خرابترن.",score:2},{text:"ب شێوەیەکێ گشتی نە، بەلێ د هندەک هەلکەفتێن دیارکری دا.",score:1},{text:"هەرگیز، ب ساناهی و ب لەز دنڤم.",score:0}]},
+ {c:"زارۆکینی",q:"١٢. پا هەست ب ئارامییێ دکەی دەمێ سنوورێن روون بۆ خۆ ددانی؟",o:[{text:"نە، گەلەک زەحمەتیێ دبینم د دانانا سنووران دا.",score:3},{text:"ب تەمامی نە؛ هندەک جاران د دانانا سنوورێن خۆ دا تووشی زەحمەتیێ دبم.",score:2},{text:"پتر ب کەسێ بەرامبەر ڤە گرێدایە.",score:1},{text:"چ ئاریشەیا من د دانانا سنوورێن تایبەت یێن خۆ دا نینە.",score:0}]},
+ {c:"زارۆکینی",q:"١٣. ب دوو پەیڤان وەسفا بیرئینانێن زارۆکینیا خۆ بکە:",o:[{text:"دژوار و نەخۆش.",score:3},{text:"نورمال و ب دڵەڕاوکێ.",score:2},{text:"نەرم و جێگیر.",score:1},{text:"خۆش و گەرم.",score:0}]},
+ {c:"زارۆکینی",q:"١٤. چاوا وەسفا پەیوەندیا خۆ دگەل دایک و بابێن خۆ دکەی نوكه؟",o:[{text:"پەیوەندیا من دگەل ئێک ژ وان یان هەردویان نە یا باشە.",score:3},{text:"پەیوەندیەکا فەرمی دگەل وان هەیە، بەلێ یا ئالۆزە.",score:2},{text:"پەیوەندیا من دگەل دایک و بابێن من هەر گاڤ نە یا سەرسوڕهێنەرە، بەلێ یا جێگیرە.",score:1},{text:"پەیوەندیەکا تەندروست و هەڤسەنگ دگەل دایک و بابێن خۆ هەیە.",score:0}]}
+  ],
+  eval(s){
+    if(s<=13)return{c:"#10b981",t:"کارتێکرنەکا کێم",d:"ل دیڤ بەرسڤێن تە، نیشانێن کارتێکرنا سەرهاتیێن نەخۆش نوکە کێمن. ئەگەر تشتەک هەیە تە دئێشینیت، دیسا ژی مافێ تەیە داخوازا هاریکاریێ بکەی."};
+    if(s<=27)return{c:"#f59e0b",t:"کارتێکرنەکا ناڤنجی",d:"هندەک نیشان هەنە کو دبیت سەرهاتیێن بەرێ یان فشارێن نوکە کارتێکرنێ ل تە بکەن. ئاخفتن دگەل کەسەکێ باوەرپێکری یان دەروونناسەکی دشێت هاریکاریا تە بکەت."};
+    return{c:"#e11d48",t:"کارتێکرنەکا بلند",d:"تو گەلەک زەحمەتیان دیار دکەی. ئەڤە نە کێماسیا تەیە و هاریکاری هەیە. باشترە سەرەدانا پسپۆرەکێ دەروونی بکەی. ئەگەر هزرێن ئێشاندنا خۆ هەنە، دەستبەجێ داخوازا هاریکاریێ بکە و ب تنێ نەمینە."};
+  },
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی. ئەڤە دەستنیشانکرنا تراوما یان PTSD نینە. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/trauma" target="_blank" rel="noopener">Arab Therapy: childhood trauma test</a></li><li>Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. <i>American Journal of Preventive Medicine</i>, 14(4), 245-258. <a href="https://doi.org/10.1016/S0749-3797(98)00017-8" target="_blank" rel="noopener">DOI</a></li><li>SAMHSA (2014). <i>Trauma-Informed Care in Behavioral Health Services</i> (TIP 57).</li><li><a href="https://www.who.int/news-room/fact-sheets/detail/post-traumatic-stress-disorder" target="_blank" rel="noopener">WHO: Post-traumatic stress disorder</a></li></ul>`
+},
+/* 17. Career interests */
+career:{
+  c:"#f97316",icon:`<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 12.500h18"/></svg>`,
+  tag:"١٨ پرسیار",
+  title:"تاقیکرنا حەزێن کاری",
+  desc:"کیژ جۆرێ کاری ل گەل حەزێن تە دگونجیت؟",
+  qBadge:"حەزێن کاری",
+  qTitle:"تاقیکرنا حەزێن کاری",
+  qSub:"بەرسڤا ڕاست یان خەلەت نینە. ل دیڤ حەزا خوە هەلبژێرە.",
+  max:36,
+  noScore:true,
+  subs:{R:{name:"🔧 کرداری",max:6},I:{name:"🔬 ڤەکۆلەر",max:6},A:{name:"🎨 هونەرمەند",max:6},S:{name:"🤝 جڤاکی",max:6},E:{name:"📈 سەرکردە",max:6},C:{name:"🗂️ ڕێکخەر",max:6}},
+  qs:[
+ {c:"حەزێن کاری",s:"R",q:"١. ئەز پتر حەز دکەم ب دەستێن خۆ یان ب بکارئینانا ئامیران کار بکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"R",q:"٢. ئەز پتر ژ کارێن مەیدانی (ل دەرڤە) خۆشییێ وەردگرم وەک ژ کارێن ئۆفیس و نڤیسینگەهان.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"R",q:"٣. حەز دکەم ئەنجامێن کارێ خۆ ب شێوەکێ دیار و بەرچاڤ ببینم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"I",q:"٤. حەز ژ هزرکرنێ، ڤەکۆلین و چارەسەرکرنا ئاریشەیان دکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"I",q:"٥. ئەز خۆشییێ ژ ڤەکۆلینێ یان فێربوونا کوور و هوور دبینم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"I",q:"٦. ئەز پتر حەز ژ وی کاری دکەم یێ پێدڤی ب هزرکرنەکا لۆژیکی و ئاقلانی بیت.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"A",q:"٧. حەز دکەم ب ڕێکێن داهێنەرانە و جودا دەربڕینێ ژ خۆ بکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"A",q:"٨. ئەز ژ ڕۆتینێ و یاسایێن گەلەک توند و دژوار بێزار دبم (حەز ژێ ناکەم).",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"A",q:"٩. ئەز خۆشییێ ژ هزرێن نوی و داهێنەرانە وەردگرم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"S",q:"١٠. حەز دکەم هاریکاریا خەلکێ دی بکەم و پشتەڤانیا وان بکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"S",q:"١١. ئەز خۆشییێ ژ کارکرنێ دگەل خەلکی وەردگرم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"S",q:"١٢. دەمێ کەسەکێ دی فێر دکەم یان ڕێنماییێ ددەمێ، هەست ب ئارامی و ڕازیبوونێ دکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"E",q:"١٣. حەز ژ سەرکردایەتیێ و بریاردانێ دکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"E",q:"١٤. خۆشییێ ژ قەناعەتپێکرنێ و کارتێکرنا ل سەر کەسێن دی وەردگرم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"E",q:"١٥. حەز ژ تەحەدیێ و بجهئینانا کاران دکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"C",q:"١٦. حەز ژ ڕێکخستن و ڕێکوپێککرنا کار و تشتان دکەم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"C",q:"١٧. د کارێ ڕوون و ڕێکخستی دا پتر ئارام دبم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]},
+ {c:"حەزێن کاری",s:"C",q:"١٨. پتر حەز دکەم ب یاسا و ڕێنمایێن دیارکری ڤە پابەند بم.",o:[{text:"بەلێ",score:2},{text:"جاران",score:1},{text:"نەخێر",score:0}]}
+  ],
+  eval(s,ss){
+    const T={"R": ["🔧 کرداری", "تو حەز ژ کارێ دەستی، ئامیر و جهێن دەرڤە دکەی.", "ئەندازیاری، تەکنیک، چاندنی، چێکرنا ئامیران"], "I": ["🔬 ڤەکۆلەر", "تو حەز ژ هزرکرن، ڤەکۆلین و چارەکرنا ئاریشان دکەی.", "زانست، پزیشکی، پرۆگرامکرن، ڤەکۆلین"], "A": ["🎨 هونەرمەند", "تو حەز ژ داهێنان و دەربڕینا ئازاد دکەی.", "دیزاین، هونەر، نڤیسین، میدیا"], "S": ["🤝 جڤاکی", "تو حەز ژ هاریکاری و فێرکرنا خەلکی دکەی.", "مامۆستایی، دەرووناسی، پەرستاری، کارێ جڤاکی"], "E": ["📈 سەرکردە", "تو حەز ژ سەرکردایەتی و قەناعەتپێکرنێ دکەی.", "بازرگانی، ڕێڤەبەری، بازارگەری، یاسا"], "C": ["🗂️ ڕێکخەر", "تو حەز ژ ڕێکخستن و کارێ ڕوون دکەی.", "ژمێریاری، کارێن ئۆفیسێ، بانک، داتا"]};
+    const k=Object.keys(T).sort((a,b)=>ss[b]-ss[a]),m=ss[k[0]];
+    if(!m)return{c:"#94a3b8",t:"چ حەزەک دیار نەبوو",d:"تە بۆ هەمیان «نەخێر» هەلبژارت. تاقیکرنێ دووبارە بکە و هزر د تشتێن کو کێمەکێ ژی حەز ژێ دکەی بکە."};
+    const top=k.filter(x=>ss[x]===m),next=k.find(x=>ss[x]<m&&ss[x]>0);
+    let d=top.map(x=>T[x][0]+"\n"+T[x][1]+"\nنموونەیێن کاری: "+T[x][2]).join("\n\n");
+    if(next&&top.length<3)d+="\n\nپاشی وێ: "+T[next][0]+" ("+T[next][2]+")";
+    d+="\n\nئەڤە تنێ ڕێنماییە. شیان، خواندن و دەرفەتێن کاری ژی ل بەر چاڤ بگرە.";
+    return{c:"#f97316",t:top.length>3?"حەزێن تە گەلەک جۆراوجۆرن":"حەزا تە یا سەرەکی: "+top.map(x=>T[x][0]).join(" + "),d};
+  },
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. دابەشکرنا ٦ جۆران ل سەر مۆدێلا Holland (RIASEC) یە، بەلێ خال و ئەنجام یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/career-interest-test" target="_blank" rel="noopener">Arab Therapy: career interest test</a></li><li>Holland, J. L. (1997). <i>Making Vocational Choices</i> (3rd ed.). Psychological Assessment Resources.</li><li><a href="https://www.onetcenter.org/IP.html" target="_blank" rel="noopener">O*NET Interest Profiler</a></li></ul>`
 }};
 
 /* Tests Logic */
@@ -1313,8 +1497,8 @@ function showTestResult(){
     sc.appendChild(d);
   }
   $('#refs').innerHTML=t.refs;
-  rd.style.whiteSpace=t.personality?'pre-line':'';
-  document.querySelector('#test-result .score-wrap').style.display=t.personality?'none':'';
+  rd.style.whiteSpace=t.personality||t.noScore?'pre-line':'';
+  document.querySelector('#test-result .score-wrap').style.display=t.personality||t.noScore?'none':'';
   $('#crisis').style.display=risk?'block':'none';
   if(!t.noParty){SFX.win();setTimeout(()=>confetti(140),180)}
   show('test-result');
@@ -1787,15 +1971,21 @@ cal:["پرا مێشکی (Corpus callosum)","#ffe14d","دەستەیەکا مەز�
 myth:["ڕاستی یان ئەفسانە؟","#ff8a00","«مرۆڤێ چەپ-مێشک لۆژیکی یە، و یێ ڕاست-مێشک هونەرمەندە» ئەفسانەیە.",["هندەک کار پتر ل لایەکی نە (وەک زمانی)","بەلێ کەسایەتی ب لایەکێ مێشکی ناهێتە دابەشکرن","لۆژیک، هەست و داهێنان هەردوو لایان بکاردئینن"]],
 adr:["ڕژێنا سەرگولچیسکێ (Adrenal)","#f97316","ل سەر هەردوو گولچیسکان.",["بەرسڤا فشارێ"],"کۆرتیزۆل، ئەدرینالین و نۆرئەدرینالین.","فشارا بەردەوام کۆرتیزۆلێ بلند دهێلیت، کو کارتێدکەتە سەر خەو و مەزاجێ."]};
 
-let view='body',sel=null,spin=true,sub=null;
+let view='body',sel=null,spin=true,sub=null,fxs=null,held=false;
+const FXN={pfc:'قەشرێ پێشەپێشی',dmn:'تۆڕا DMN',vis:'قەشرێ دیتنێ',ins:'ئینسولا',rew:'سیستەمێ خەلاتی',amy:'ئەمیگدالا',hip:'هیپۆکامپەس',hyp:'هایپۆتالاموس'};
+const lit=k=>fxs&&(fxs.up.includes(k)?1:fxs.dn.includes(k)?-1:0);
+/* نڤێسین ل بن ژمارەیان */
+window.acc=(box,items)=>{box.insertAdjacentHTML('beforeend',`<div class="acc">${items.map(([t,h],i)=>`<div class="acItem" style="--d:${i*.08}s"><button type="button" aria-expanded="false"><i>${'١٢٣٤٥٦'[i]}</i><span>${t}</span><em>＋</em></button><div class="acBody"><div><div class="acIn">${h}</div></div></div></div>`).join('')}</div>`);
+  const all=[...box.querySelectorAll('.acItem')];all.forEach(it=>it.firstElementChild.onclick=()=>{const o=!it.classList.contains('open');all.forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});it.classList.toggle('open',o);it.firstElementChild.setAttribute('aria-expanded',o);SFX.click()})};
 function show_(k){
   const d=P[k];if(!d)return;info.style.setProperty('--c',d[1]);
   let h=`<h3>${d[0]}</h3><div>${d[2]}</div>`;
-  if(d[3])h+=`<h4>⚙️ کار</h4><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  if(d[4])h+=`<h4>${d[7]||'🧪 هۆرمون و کیمیا'}</h4><div>${d[4]}</div>`;
-  if(d[5])h+=`<h4>💭 پەیوەندی ب دەروونی</h4><div>${d[5]}</div>`;
-  if(d[6])h+=`<h4>🔎 بەشێن ناڤدا</h4><div class="sub">${d[6].map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div><div id="brSub"></div>`;
-  info.innerHTML=h;
+  const it=[];
+  if(d[3])it.push(['⚙️ کار',`<ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul>`]);
+  if(d[4])it.push([d[7]||'🧪 هۆرمون و کیمیا',d[4]]);
+  if(d[5])it.push(['💭 پەیوەندی ب دەروونی',d[5]]);
+  if(d[6])it.push(['🔎 بەشێن ناڤدا',`<div class="sub">${d[6].map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div><div id="brSub"></div>`]);
+  info.innerHTML=h;acc(info,it);
   info.querySelectorAll('.sub button').forEach(b=>b.onclick=()=>{const x=d[6][b.dataset.i];if(x[1][0]==='@'){setView('deep');pick(x[1].slice(1))}else el('brSub').innerHTML=`<h4>${x[0]}</h4><div>${x[1]}</div>`});
 }
 const CHIPS={hemi:['hemi','lh','rh','cal','myth'],brain:['all','f','p','t','o','c','s'],deep:['hyp','pit','pin','tha','hip','amy'],body:['body','cord','vag','sym','limb','heart','gut','adr']};
@@ -1893,6 +2083,9 @@ function build(){
     obj(ball([s*.34,-.27,.42],[.1,.085,.11]),'amy','deep',P.amy[1]);
   }
   obj(tube([[0,-.15,-.15],[0,-.55,-.25],[0,-.95,-.3],[0,-1.35,-.38]],[.17,.16,.11,.08],16),'s','deep','#8a8a99');
+  /* ناوچەیێن چالاک */
+  const spot=(id,c,r)=>obj(ball(c,r,16),id,'fxr','#ff3d57');
+  for(const s of[-1,1]){spot('pfc',[s*.24,.22,.9],[.17,.24,.17]);spot('dmn',[s*.14,.48,-.55],[.1,.16,.26]);spot('vis',[s*.22,.1,-1],[.14,.16,.12]);spot('ins',[s*.37,-.02,.18],[.07,.15,.21]);spot('rew',[s*.16,.06,.27],[.09,.11,.15])}
   /* لەش */
   const skin='#7fd4ff',b=(m,id='skin',c=skin,o={})=>obj(m,id,'body',c,['heart','gut','adr'].includes(id)?{ol:.008,...o}:['cord','vag','sym','limb'].includes(id)?{pl:1,...o}:o),G={ghost:true};
   const loft=rings=>{const m=36,v=[],t=[];rings.forEach(([y,a,c,z=0])=>{for(let j=0;j<=m;j++){const q=2*Math.PI*j/m;v.push([Math.sin(q)*a,y,Math.cos(q)*c+z])}});
@@ -1927,10 +2120,10 @@ let prog,U={},A={};
 function init(){
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
   prog=gl.createProgram();
-  gl.attachShader(prog,sh(35633,'attribute vec3 p,n;attribute float s;uniform mat4 M;uniform mat3 R;uniform vec3 o;uniform mediump float ol;varying vec3 N;varying float S,Y;void main(){N=R*n;S=s;Y=p.y;gl_Position=M*vec4(p+o+n*ol,1.);}'));
+  gl.attachShader(prog,sh(35633,'attribute vec3 p,n;attribute float s;uniform mat4 M;uniform mat3 R;uniform vec3 o;uniform mediump float ol,ex;varying vec3 N;varying float S,Y;void main(){N=R*n;S=s;Y=p.y;gl_Position=M*vec4(p+o+n*(ol+ex),1.);}'));
   gl.attachShader(prog,sh(35632,'precision mediump float;uniform vec3 c;uniform float a,g,hi,ol,pl,tm;varying vec3 N;varying float S,Y;void main(){if(ol>0.){gl_FragColor=vec4(c*.18,1.);return;}vec3 n=normalize(N);float f=1.-abs(n.z);if(g>.5){gl_FragColor=vec4(c*(.5+f),a*(.12+f*f));return;}if(!gl_FrontFacing)n=-n;float d=max(dot(n,normalize(vec3(.4,.6,.7))),0.),t=d>.72?1.12:d>.38?.9:.66,sp=step(.965,dot(n,normalize(vec3(.3,.5,.85))));vec3 k=c*t*(S>.85?1.:S>.68?.86:.62)+sp*.35+c*step(.72,f)*.35+hi*.08;k+=pl*pow(.5+.5*sin(Y*9.+tm*5.),10.)*.9;if(!gl_FrontFacing)k*=.55;gl_FragColor=vec4(k,a);}'));
   gl.linkProgram(prog);gl.useProgram(prog);
-  ['M','R','o','c','a','g','hi','ol','pl','tm'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+  ['M','R','o','c','a','g','hi','ol','pl','tm','ex'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
   ['p','n','s'].forEach(n=>{A[n]=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(A[n])});
   build();
 }
@@ -1943,7 +2136,7 @@ function camera(){
   return{r,asp,F,dist};
 }
 function project(p,cam){const q=sub3(p,C.tg),e=cam.r.map(r=>dot(r,q));const w=cam.dist-e[2];return[(e[0]*cam.F/cam.asp/w+1)/2*cv.clientWidth,(1-e[1]*cam.F/w)/2*cv.clientHeight,w]}
-const visible=o=>view==='body'?o.v==='body':view==='hemi'?o.v==='brain'||o.v==='hemi':view==='brain'?o.v==='brain':o.v==='deep'||(o.v==='brain'&&'fpto'.includes(o.id));
+const visible=o=>view==='fx'?o.v==='brain'||((o.v==='fxr'||(o.v==='deep'&&['amy','hip','hyp'].includes(o.id)))&&!!lit(o.id)):view==='body'?o.v==='body':view==='hemi'?o.v==='brain'||o.v==='hemi':view==='brain'?o.v==='brain':o.v==='deep'||(o.v==='brain'&&'fpto'.includes(o.id));
 function draw(){
   const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
@@ -1953,7 +2146,7 @@ function draw(){
   const M=[];for(let c=0;c<4;c++){const x=c<3?r[0][c]:t[0],y=c<3?r[1][c]:t[1],z=c<3?r[2][c]:t[2]-dist,w=c<3?0:1;M.push(x*F/asp,y*F,a*z+b*w,-z)}
   gl.uniformMatrix4fv(U.M,false,M);
   gl.uniformMatrix3fv(U.R,false,[r[0][0],r[1][0],r[2][0],r[0][1],r[1][1],r[2][1],r[0][2],r[1][2],r[2][2]]);
-  const clear=o=>o.ghost||(view==='deep'&&o.v==='brain');
+  const clear=o=>o.ghost||((view==='deep'||view==='fx')&&o.v==='brain');
   for(const pass of[false,true]){
     if(pass){gl.enable(3042);gl.blendFunc(770,771);gl.depthMask(false)}else{gl.disable(3042);gl.depthMask(true)}
     for(const o of objs){if(!visible(o)||clear(o)!==pass)continue;
@@ -1961,7 +2154,9 @@ function draw(){
       const hm=view==='hemi'&&o.side,key=hm?(o.side>0?'lh':'rh'):o.id,on=sel===key,dim=sel&&!on&&view!=='deep',col=hm?hex(P[key][1]):o.col;
       gl.uniform1f(U.ol,0);gl.uniform1f(U.pl,o.pl||0);gl.uniform1f(U.tm,performance.now()/1000);
       gl.uniform3fv(U.o,o.off);gl.uniform3fv(U.c,dim&&!o.ghost?col.map(v=>v*.45):col);
-      gl.uniform1f(U.a,o.ghost?.55:pass?.13:1);gl.uniform1f(U.g,pass?1:0);gl.uniform1f(U.hi,on?1:0);
+      let ex=0;if(view==='fx'&&o.v!=='brain'){const u=lit(o.id),t=performance.now()/1000,w=Math.sin(t*(u>0?6:2));ex=(u>0?.025:.008)*w;gl.uniform3fv(U.c,hex(u>0?'#ff3d57':'#2b8cff').map(v=>v*(u>0?1.05+.2*w:.85+.12*w)));gl.uniform1f(U.hi,u>0?1+w:0)}
+      gl.uniform1f(U.ex,ex);
+      gl.uniform1f(U.a,o.ghost?.55:pass?(view==='fx'?.34:.13):1);gl.uniform1f(U.g,pass?1:0);gl.uniform1f(U.hi,on?1:0);
       gl.drawArrays(4,0,o.n);
       if(o.ol&&!pass){gl.enable(2884);gl.cullFace(1028);gl.uniform1f(U.ol,o.ol);gl.drawArrays(4,0,o.n);gl.disable(2884)}
     }
@@ -1972,20 +2167,24 @@ function draw(){
     :view==='hemi'?[['lh',[.75,.75,.35]],['rh',[-.75,.75,.35]],['cal',[0,.35,-.1]]]
     :view==='deep'?['hyp','pit','pin','tha','hip','amy'].map(k=>[k,objs.filter(o=>o.id===k&&o.v==='deep').pop().c])
     :[['head',[0,2.55,0]],['cord',[0,-.2,-.12]],['vag',[.1,1.55,.06]],['heart',[.09,.97,.1]],['adr',[-.16,.45,0]],['gut',[0,.15,.12]]];
+  if(view==='fx'){lab.innerHTML=nodes(cam).map(([k,p])=>`<span style="left:${p[0]+(FXO[k]||[0,0])[0]}px;top:${p[1]+(FXO[k]||[0,0])[1]}px;border-color:${lit(k)>0?'#ff6b7d':'#5aa8ff'};background:${lit(k)>0?'rgba(190,20,50,.85)':'rgba(20,80,190,.85)'}">${lit(k)>0?'⬆':'⬇'} ${FXN[k]}</span>`).join('');fx(cam);return}
   let h='';for(const[k,p0]of L){if(sel&&view==='brain'&&k!==sel)continue;const OFF=view==='deep'?{hyp:[-85,8],pit:[-60,48],pin:[50,-40],tha:[-30,-55],hip:[80,35],amy:[25,75]}[k]:[0,0],o=objs.find(o=>o.id===k&&visible(o)),p=project(o&&view==='brain'?add(p0,o.off):p0,cam);
     if(p[2]>0)h+=`<span style="left:${p[0]+OFF[0]}px;top:${p[1]+OFF[1]}px">${k==='head'?'مێشک':P[k][0].split(' (')[0]}</span>`}
   lab.innerHTML=h;fx(cam);
 }
 function frame(){
-  if(!el('brain').classList.contains('active')){running=false;return}
+  const sc=cv.closest('.screen');if(!sc||!sc.classList.contains('active')){running=false;return}
   if(spin&&!ptr.size)T.yaw+=.004;
   else if(!ptr.size&&view==='brain')T.yaw+=Math.cos(performance.now()/1400)*.0009;
+  if(view==='fx'&&!held)T.yaw=1.45+Math.sin(performance.now()/2600)*.45;
   const k=.12;for(const q of['yaw','pitch','dist'])C[q]+=(T[q]-C[q])*k;C.tg=C.tg.map((v,i)=>v+(T.tg[i]-v)*k);
   for(const o of objs)if(o.v==='brain'){const d=DIR[o.id],m=view==='brain'&&sel===o.id?.45:0,hx=view==='hemi'&&o.side?o.side*.3:0,l=d?Math.hypot(d[0],d[1],d[2]):1;o.off=o.off.map((v,i)=>v+((d?d[i]/l*m:0)+(i?0:hx)-v)*k)}
   draw();requestAnimationFrame(frame);
 }
 let running=false;const start=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
 
+const FXO={pfc:[-20,-45],dmn:[25,-50],vis:[30,-20],ins:[20,45],rew:[-55,20],amy:[-45,55],hip:[55,40],hyp:[-70,-10]};
+function nodes(cam){return[...fxs.up,...fxs.dn].map(k=>{const l=objs.filter(o=>o.id===k&&(o.v==='fxr'||o.v==='deep'));const o=l[l.length-1];return[k,project(o.c,cam)]})}
 /* ── چرۆسکێن دەماران ── */
 const fxc=el('brFx'),fg=fxc.getContext('2d');let sparks=[];
 function fx(cam){
@@ -1994,6 +2193,10 @@ function fx(cam){
   const list=objs.filter(o=>o.v==='brain'&&o.side),now=performance.now();
   if(sparks.length<22&&list.length){const o=list[Math.random()*list.length|0],i=(Math.random()*o.n|0)*3;sparks.push({o,i,t:now,c:['#fff','#fff27a','#8ffcff','#ffb3e6'][Math.random()*4|0]})}
   sparks=sparks.filter(s=>now-s.t<1100);
+  if(view==='fx'){const N=nodes(cam),t=now/1000;
+    for(let i=1;i<N.length;i++){const a=N[0][1],b=N[i][1],m=[(a[0]+b[0])/2,(a[1]+b[1])/2-40],at=u=>[0,1].map(j=>(1-u)*(1-u)*a[j]+2*u*(1-u)*m[j]+u*u*b[j]);
+      fg.globalAlpha=.45;fg.strokeStyle='#fff';fg.lineWidth=1.5;fg.setLineDash([3,6]);fg.lineDashOffset=-t*30;fg.beginPath();fg.moveTo(a[0],a[1]);fg.quadraticCurveTo(m[0],m[1],b[0],b[1]);fg.stroke();fg.setLineDash([]);
+      for(let d=0;d<3;d++){const p=at((t*.55+d/3+i*.17)%1);fg.globalAlpha=1;fg.fillStyle='#fff27a';fg.shadowColor='#ffcc00';fg.shadowBlur=12;fg.beginPath();fg.arc(p[0],p[1],3.2,0,7);fg.fill();fg.shadowBlur=0}}}
   for(const s of sparks){const o=s.o,i=s.i,nz=dot(cam.r[2],[o.bnr[i],o.bnr[i+1],o.bnr[i+2]]);if(nz<.25||view==='deep')continue;
     const p=project([o.pos[i]+o.off[0],o.pos[i+1]+o.off[1],o.pos[i+2]+o.off[2]],cam),a=Math.sin(Math.PI*(now-s.t)/1100),R=2+5*a;
     fg.globalAlpha=a;fg.strokeStyle=fg.fillStyle=s.c;fg.shadowColor=s.c;fg.shadowBlur=10;fg.lineWidth=1.4;
@@ -2003,6 +2206,7 @@ function fx(cam){
 
 /* ── تبل ── */
 function hit(x,y){
+  if(view==='fx')return null;
   const cam=camera();let best=null,bw=1e9;
   for(const o of objs){if(!visible(o)||o.id==='skin'||(view==='deep'&&o.v==='brain'))continue;
     for(let i=0;i<o.pos.length;i+=9){const q=[0,3,6].map(j=>project([o.pos[i+j]+o.off[0],o.pos[i+j+1]+o.off[1],o.pos[i+j+2]+o.off[2]],cam));
@@ -2016,7 +2220,7 @@ function hit(x,y){
 }
 const ptr=new Map();let moved=0,pinch=0;
 const zoom=f=>T.dist=Math.max(1.6,Math.min(11,T.dist*f));
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)moved=0;pinch=0};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);held=true;ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)moved=0;pinch=0};
 cv.onpointermove=e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
   if(ptr.size===1){T.yaw-=dx*.012;T.pitch=Math.max(-1.3,Math.min(1.3,T.pitch+dy*.01))}
   else{const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d;moved=99}};
@@ -2027,14 +2231,110 @@ cv.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9)};
 el('brIn').onclick=()=>zoom(.8);el('brOut').onclick=()=>zoom(1.25);
 el('brSpin').onclick=()=>spin=!spin;
 document.querySelector('.brTabs').onclick=e=>{const v=e.target.dataset.v;if(v){SFX.click();setView(v)}};
-el('brBack').onclick=()=>show('home');
+el('brBack').onclick=()=>show('mind');
 let ready=false;
 el('brCard').onclick=()=>{
   SFX.click();show('brain');el('brain').scrollTop=0;
   if(!gl){el('brStage').innerHTML='<p style="padding:20px">ببوورە، مۆبایلا تە 3D (WebGL) پشتگیریێ ناکەت.</p>';show_('all');return}
-  setTimeout(()=>{if(!ready){init();ready=true;setView('body')}start()},60);
+  const z=el('brStage').querySelector('.brZoom');[cv,fxc,lab].forEach(n=>el('brStage').insertBefore(n,z));
+  setTimeout(()=>{if(!ready){init();ready=true;setView('body')}else if(view==='fx')setView('body');start()},60);
+};
+window.brFx=(box,s)=>{
+  if(!gl)return false;
+  if(!ready){init();ready=true}
+  if(view!=='fx')Object.assign(C,{yaw:0,pitch:.5,dist:9,tg:[0,-.1,0]});
+  [cv,fxc,lab].forEach(n=>box.appendChild(n));
+  view='fx';sel=null;spin=false;held=false;fxs=s;sparks=[];Object.assign(T,{yaw:1.45,pitch:.14,dist:5.5,tg:[0,-.14,0]});
+  requestAnimationFrame(start);return true;
 };
 window.__br={pick,setView,hit,project:p=>project(p,camera())};
+})();
+</script>
+<script>
+/* ═══ کارتێکرنێن دەروونی ل سەر مێشکی ═══ */
+(()=>{
+const el=id=>document.getElementById(id),body=el('fxBody');
+/* پارچە: [ناڤ, x, y, rx, ry] — پێشی ل لایێ چەپێ */
+const R={pfc:['قەشرێ پێشەپێشی',88,98,34,36],dmn:['تۆڕا خەیالێ (DMN)',220,70,42,24],vis:['قەشرێ دیتنێ',300,112,24,30],ins:['ئینسولا',150,108,24,18],rew:['سیستەمێ خەلاتی',140,142,22,14],amy:['ئەمیگدالا',164,170,15,13],hip:['هیپۆکامپەس',208,160,32,11],hyp:['هایپۆتالاموس',184,136,13,10]};
+const S=[
+{k:'stress',i:'😣',n:'فشار',c:'#f43f5e',up:['amy','hyp'],dn:['pfc'],h:['ئەمیگدالا زەنگا مەترسیێ لێددەت.','هایپۆتالاموس زنجیرەیا فشارێ دەست پێدکەت.','قەشرێ پێشەپێشی لاواز دبیت: هزرکرن و بڕیاردان ب زەحمەت دکەڤن.'],ch:'ئەدرینالین، نۆرئەدرینالین و کۆرتیزۆل زێدە دبن.',t:'هەناسەیەکا هێدی، پیاسە، و دابەشکرنا کاری ل سەر پێنگاڤێن بچووک.'},
+{k:'anger',i:'😡',n:'تووڕەیی',c:'#ef4444',up:['amy','hyp'],dn:['pfc'],h:['ئەمیگدالا زوی بەرسڤ ددەت.','دل لەز لێددەت و ماسولکە گرژ دبن.','کونترۆلا پێشەپێشی کێم دبیت، لەوما مرۆڤ تشتەکی دبێژیت کو پاشی پەشێمان دبیت.'],ch:'ئەدرینالین و نۆرئەدرینالین زێدە دبن.',t:'ڕاوەستە، تا ١٠ بهژمێرە، ژ جهێ خوە دوور کەڤە، پاشی بئاخڤە.'},
+{k:'bored',i:'🥱',n:'بێزاری',c:'#a78bfa',up:['dmn'],dn:['ins'],h:['بالدان ژ کاری دەردکەڤیت و هزر دچنە جهێن دی.','تۆڕا DMN چالاک دبیت.','د هندەک ڤەکۆلینان دا چالاکیا ئینسولا یا پێشی کێم بوویە.'],ch:'کیمیایەکێ ب تنێ نینە کو بێزاریێ شلۆڤە بکەت.',t:'ئارمانجەکا بچووک دانە، کاری بگوهۆڕە، یان وی ب تشتەکێ واتەدار ڤە گرێدە.'},
+{k:'sleep',i:'😵',n:'کێم خەوی',c:'#6366f1',up:['amy','rew'],dn:['pfc','hip'],h:['بالدان و بیرا کاری لاواز دبن.','هیپۆکامپەس ب زەحمەت بیرهاتنێن نوی چێدکەت.','ئەمیگدالا ب هێزتر بەرسڤ ددەت و پەیوەندیا وێ دگەل پێشەپێشی کێم دبیت.'],ch:'ئەدینۆزین (فشارا خەوێ) کۆم دبیت.',t:'مەزنێن ساخلەم ب گشتی ٧ دەمژمێران یان پتر خەو پێدڤیە. دەمێ نڤستنێ ب رێک بکە.'},
+{k:'phone',i:'📱',n:'مۆبایل',c:'#0ea5e9',up:['rew','vis'],dn:['pfc'],h:['ئاگەهداری و سکرۆل سیستەمێ خەلاتی بانگ دکەن.','پچڕانێن دووبارە بالدانێ دشکێنن.','ڕۆناهیا شاشێ ل شەڤێ دشێت خەوێ پاش بێخیت.','زانست هێشتا ل سەر کارتێکرنێن درێژ نیقاشێ دکەت.'],ch:'دوپامین د چاڤەڕێکرنا تشتەکێ نوی دا پشکدارە. مێلاتۆنین ب ڕۆناهیێ پاش دکەڤیت.',t:'ئاگەهداریان بگرە، و بەری نڤستنێ مۆبایلێ دوور دانە.'},
+{k:'tired',i:'🫠',n:'ماندیبوونا هزری',c:'#f59e0b',up:[],dn:['pfc'],h:['پشتی کارێ هزری یێ درێژ و گران، کونترۆلکرن ب زەحمەتتر دبیت.','مرۆڤ پتر هەزا تشتێن ساناهی و زوی دکەت.'],ch:'ڤەکۆلینەکێ زێدەبوونا گلوتامەیتێ ل قەشرێ پێشەپێشی دیت.',t:'بێهنڤەدانێن کورت، خەوەکا باش، و کارێ گران بۆ دەمێ چالاکیێ.'},
+{k:'learn',i:'🤓',n:'فێربوون',c:'#10b981',up:['hip','pfc','rew'],dn:[],h:['پەیوەندیێن ناڤبەرا دەماران ب هێز دبن (neuroplasticity).','هیپۆکامپەس بیرهاتنێن نوی چێدکەت.','خەو پشتی فێربوونێ وان جهگیر دکەت.'],ch:'دوپامین و ئەسیتیلکۆلین پشکدارن.',t:'ب دەمێن کورت و دووبارە بخوینە، خوە تاقی بکە، و باش بنڤە.'},
+{k:'flow',i:'🤩',n:'کارێ باش و وەرزش',c:'#22c55e',up:['rew','pfc','hip'],dn:['amy'],h:['بالدان ل سەر کاری کۆم دبیت.','تەمامکرنا ئارمانجەکێ هەستێ سەرکەفتنێ ددەت.','وەرزشا ب رێک هاریکاریا هیپۆکامپەسێ دکەت.'],ch:'دوپامین، ئەندۆرفین و BDNF.',t:'کارەکێ واتەدار و پیچەک زەحمەت هەلبژێرە.'},
+{k:'happy',i:'😄',n:'کەیفخوشی',c:'#facc15',up:['rew','pfc'],dn:[],h:['سیستەمێ خەلاتی چالاک دبیت.','چەند «خالێن خوەشیێ» یێن بچووک ل ناڤ مێشکی هەستێ خوەشیێ چێدکەن.','قەشرێ پێشەپێشی (ناوچەیا سەر چاڤان) خوەشیێ هەلدسەنگینیت.'],ch:'ئۆپیۆیدێن سروشتی، دوپامین (بۆ حەزکرن و هاندانێ)، سیرۆتۆنین و ئۆکسیتۆسین پشکدارن.',t:'دەمێ خوە دگەل کەسێن خوەشتڤی ببۆرینە، لڤینێ بکە، سوپاسیێ دیار بکە و بەهرا تشتێن بچووک ببە.'},
+{k:'lazy',i:'😴',n:'تەمبەلی',c:'#94a3b8',up:['dmn'],dn:['rew','pfc'],h:['«تەمبەلی» دەستنیشانکرنەکا مێشکی نینە.','گەلەک جاران مێشک هەست دکەت کو ماندیبوونا کاری ژ خەلاتێ وی مەزنترە.','ئەگەرێن وێ دبیت کێم خەوی، ماندیبوون، فشار یان خەمۆکی بن.'],ch:'دوپامین د هاندانێ دا پشکدارە.',t:'تنێ ب ٥ خولەکان دەست پێ بکە. ئەگەر بێهێزی ژ دوو حەفتیان پتر ڤەکێشا، سەرەدانا پسپۆرەکی بکە.'}];
+const Q=[
+['ئەگەر ٣ ڕۆژان کێم بنڤی، دێ چ چێبیت؟',['مێشک فێر دبیت و دەردکەڤیت ژێ','بالدان لاواز دبیت و هەست زوی دلڤن','چو کارتێکرنەک نینە'],1,'کێم خەوی بالدان و بیرهاتنێ لاواز دکەت و ئەمیگدالایێ هەستیارتر دکەت.'],
+['شەڤەکێ بەری ئیمتحانێ نەنڤی؟',['هیپۆکامپەس کێمتر بیرهاتنان چێدکەت','بیر بهێزتر دبیت','تنێ چاڤ ماندی دبن'],0,'ڤەکۆلینەکێ (٢٠٠٧) دیت کو شەڤەکا بێ خەو دروستکرنا بیرهاتنێن نوی کێم دکەت.'],
+['د فشارەکا دژوار دا کیژ پارچە لاواز دبیت؟',['ئەمیگدالا','قەشرێ پێشەپێشی','قەشرێ دیتنێ'],1,'فشار پێشەپێشی لاواز دکەت و ئەمیگدالایێ بهێز دکەت.'],
+['پشتی ڕۆژەکا درێژ یا کارێ هزریێ گران؟',['مرۆڤ پتر هەزا تشتێ ساناهی و زوی دکەت','بڕیار باشتر دبن','چو ناهێتە گوهۆڕین'],0,'ڤەکۆلینەکێ (٢٠٢٢) ئەڤە دگەل زێدەبوونا گلوتامەیتێ دیت.'],
+['دەمێ تشتەکێ نوی فێر دبی؟',['خانەیێن مێشکی دبنە دوو قات','پەیوەندیێن ناڤبەرا دەماران دهێنە گوهۆڕین و بهێزکرن','مێشک مەزنتر دبیت ب چەند سانتیمەتران'],1,'ئەڤە دبێژنێ neuroplasticity.'],
+['دەمێ بێزار دبی، کیژ تۆڕ پتر دیار دبیت؟',['تۆڕا DMN','قەشرێ دیتنێ ب تنێ','چو تۆڕ'],0,'DMN دگەل هزرێن کو ژ کاری دوورن پەیوەستە.'],
+['وەرزشا ب رێک چ ددەتە مێشکی؟',['تنێ ماسولکە','هاریکاریا هیپۆکامپەس و بیرهاتنێ','مێشکی ماندی دکەت بۆ هەردەم'],1,'ڤەکۆلینان دیت کو وەرزش پشتەڤانیا پلاستیسیتەیێ دکەت.'],
+['د دەمێ تووڕەبوونێ دا بۆچی «تا ١٠ بهژمێرە» هاریکارە؟',['دەمەکی ددەتە قەشرێ پێشەپێشی','ئەمیگدالایێ ژێدبەت','خوینێ دگوهۆڕیت'],0,'ڕاوەستان دەلیڤێ ددەتە هزرکرنێ بەری کریارێ.']];
+const Y=[
+['شەڤا بۆری چەند نڤستی؟',[['٧ دەمژمێر یان پتر',3],['٥ - ٦',1],['کێمتر ژ ٥',0]]],
+['نوکە چەند هشیاری؟',[['گەلەک',3],['ناڤنجی',2],['خەو تێدەم',0]]],
+['بالدانا تە چەوایە؟',[['باش',3],['جارجار دچیت',2],['نەشێم کۆم بکەم',0]]],
+['فشارا دلێ تە؟',[['ئارام م',3],['هندەک',2],['گەلەک',0]]],
+['بێهنڤەدانا دووماهیێ کەنگی بوو؟',[['د ڤێ دەمژمێرێ دا',3],['بەری ٢ - ٣ دەمژمێران',2],['بەری گەلەک دەمی',0]]],
+['تە خوارن و ئاڤ خوارینە؟',[['بەلێ',3],['پیچەک',1],['نە',0]]]];
+
+function brain(s){
+  const lit=Object.keys(R).map(k=>{const[n,x,y,rx,ry]=R[k],u=s.up.includes(k),d=s.dn.includes(k);if(!u&&!d)return'';
+    return`<ellipse class="${u?'fxUp':'fxDn'}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${u?'#ff3d57':'#2b6cff'}" stroke="#fff" stroke-width="2"/>`}).join('');
+  const lab=[...s.up.map(k=>[k,'⬆','#ff3d57']),...s.dn.map(k=>[k,'⬇','#2b6cff'])].map(([k,a,c])=>`<span style="display:inline-block;margin:3px;padding:2px 10px;border-radius:14px;background:${c};color:#fff;font-size:12px" dir="rtl">${a} ${R[k][0]}</span>`).join('');
+  return`<div class="fxStage"><svg viewBox="0 0 360 250"><g class="fxFloat">
+<path d="M200 176q4 30 26 56h24q-22-30-22-60z" fill="#b79cff" stroke="#2a1150" stroke-width="3"/>
+<ellipse cx="274" cy="172" rx="46" ry="28" fill="#14e0c8" stroke="#2a1150" stroke-width="3"/><path d="M234 166q40 10 82-2M236 180q38 10 74 0" fill="none" stroke="#0b8f80" stroke-width="3"/>
+<path d="M50 118C38 70 82 36 128 38C152 14 212 14 236 34C284 28 332 62 326 106C340 140 306 166 272 156C256 186 200 196 168 188C128 198 100 180 100 158C70 160 52 142 50 118Z" fill="#ffa8c5" stroke="#2a1150" stroke-width="4"/>
+<path d="M76 78q24-8 30 12t30 6M128 48q-6 24 18 28t20 26M196 30q-12 22 10 34t40 2M262 48q-16 18 2 34t46 10M112 150q22-20 46-6t44-10M230 128q22 14 50 2" fill="none" stroke="#e0628f" stroke-width="5" stroke-linecap="round"/>
+${lit}</g><text x="18" y="236" font-size="44">${s.i}</text><text x="34" y="30" font-size="11" fill="#fff">◀ پێشی</text></svg>
+<div style="text-align:center;direction:rtl">${lab}</div></div>`;
+}
+function states(k){
+  const s=S.find(x=>x.k===k)||S[0];
+  body.innerHTML=`<div id="fxChips">${S.map(x=>`<button data-k="${x.k}" class="${x===s?'on':''}">${x.i} ${x.n}</button>`).join('')}</div><div class="fx3d"><b>${s.i}</b></div>
+  <div class="fxBox" style="--c:${s.c}"><h3>${s.i} ${s.n}</h3><small>ل ژمارەیەکێ بدە</small></div>`;
+  const names=[...s.up.map(k=>'<li>⬆ '+R[k][0]+' چالاکتر</li>'),...s.dn.map(k=>'<li>⬇ '+R[k][0]+' لاوازتر</li>')].join('');
+  const stage=body.querySelector('.fx3d');
+  if(!window.brFx(stage,s))stage.outerHTML=brain(s);
+  acc(body.querySelector('.fxBox'),[['🧠 د مێشکی دا چ چێدبیت؟',`<ul>${s.h.map(x=>`<li>${x}</li>`).join('')}</ul>`],['📍 کیژ پارچە؟',`<ul>${names}</ul>`],['🧪 کیمیا و هۆرمون',s.ch],['✅ چ بکەم؟',s.t]]);
+  el('fxChips').onclick=e=>{const b=e.target.closest('button');if(b){SFX.click();states(b.dataset.k)}};
+}
+function quiz(i=0,score=0){
+  if(i>=Q.length){body.innerHTML=`<div class="fxBox" style="text-align:center"><h3>ئەنجام: ${score} / ${Q.length}</h3><button class="fxBtn">دووبارە</button></div>`;body.querySelector('.fxBtn').onclick=()=>quiz();return}
+  const[q,o,a,why]=Q[i];
+  body.innerHTML=`<div class="fxBox fxQ"><h4>پسیارا ${i+1} ژ ${Q.length}</h4><h3>${q}</h3>${o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}<div></div></div>`;
+  const bs=[...body.querySelectorAll('.fxQ button')];
+  bs.forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===a;bs.forEach(x=>x.disabled=true);bs[a].classList.add('ok');if(!ok)b.classList.add('no');
+    const f=body.querySelector('.fxQ>div');f.innerHTML=`<p><b>${ok?'دروستە ✅':'نە دروستە ❌'}</b> ${why}</p><button class="fxBtn">${i+1<Q.length?'پسیارا دی':'ئەنجامی ببینە'}</button>`;
+    f.querySelector('button').onclick=()=>quiz(i+1,score+ok)});
+}
+function rhythm(i=0,a=[]){
+  if(i>=Y.length){
+    const pct=Math.round(a.reduce((x,y)=>x+y,0)/(Y.length*3)*100),noSleep=a[0]===0,stressed=a[3]===0,sleepy=a[1]===0;
+    let c,t,d;
+    if(noSleep||sleepy||pct<45){c='#6366f1';t='😴 دەمێ بێهنڤەدانێ یە';d='ئەگەر دشێی، ٢٠ خولەکان بنڤە یان زوی بنڤە. بڕیارێن گرنگ پاش بێخە، و ب ماندیبوونێ ترۆمبێلێ نەهاژۆ.'}
+    else if(pct>=70&&!stressed){c='#10b981';t='📚 تو ئامادەی بۆ خواندن و کاری';d='کارێ هەرە گران نوکە دەست پێ بکە: ٢٥ - ٥٠ خولەکان بێ مۆبایل، پاشی ٥ - ١٠ خولەکان بێهنڤەدان.'}
+    else{c='#f59e0b';t='🚶 بۆ کارێن سڤک ئامادەی';d=(stressed?'بەری دەست پێ بکەی ٥ خولەکان هەناسەیێ هێدی وەربگرە. ':'پیاسەیەکا کورت بکە و ئاڤێ ڤەخوە. ')+'پاشی ب کارەکێ سڤک دەست پێ بکە.'}
+    body.innerHTML=`<div class="fxBox" style="--c:${c};text-align:center"><h3>${t}</h3><div style="font-size:34px;font-weight:800;color:${c}">${pct}%</div><div style="height:10px;border-radius:8px;background:var(--glass-strong);overflow:hidden"><div style="width:${pct}%;height:100%;background:${c}"></div></div><p>${d}</p><small style="opacity:.65">ئەڤە ڕێنیشاندانەکا سادەیە ژ Uoz، نە پێڤەرەکێ زانستی یێ پشتڕاستکری.</small><br><button class="fxBtn">دووبارە</button></div>`;
+    body.querySelector('.fxBtn').onclick=()=>rhythm();return}
+  const[q,o]=Y[i];
+  body.innerHTML=`<div class="fxBox fxQ"><h4>پسیارا ${i+1} ژ ${Y.length}</h4><h3>${q}</h3>${o.map(x=>`<button data-v="${x[1]}">${x[0]}</button>`).join('')}</div>`;
+  body.querySelectorAll('.fxQ button').forEach(b=>b.onclick=()=>{SFX.click();rhythm(i+1,[...a,+b.dataset.v])});
+}
+const go={st:()=>states(),qz:()=>quiz(),ry:()=>rhythm()};
+const tabs=[...document.querySelectorAll('.fxTabs button')];
+tabs.forEach(b=>b.onclick=()=>{SFX.click();tabs.forEach(x=>x.classList.toggle('on',x===b));go[b.dataset.t]()});
+el('fxmCard').onclick=()=>{SFX.click();tabs[0].click();show('fxm');el('fxm').scrollTop=0};
+el('fxmBack').onclick=()=>show('mind');
+el('mindBack').onclick=()=>show('home');
+el('mindCard').onclick=()=>{SFX.click();show('mind');el('mind').scrollTop=0};
 })();
 </script>
 </body>
