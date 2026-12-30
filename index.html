@@ -368,6 +368,22 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 .fx3d #brLabels{position:absolute;inset:0;pointer-events:none}
 .fx3d #brLabels span{position:absolute;transform:translate(-50%,-50%);border:1.5px solid;color:#fff;border-radius:14px;padding:2px 9px;font-size:11px;white-space:nowrap;direction:rtl}
 .fx3d b{position:absolute;left:12px;bottom:8px;font-size:40px;z-index:2;animation:fxFl 2s ease-in-out infinite alternate;pointer-events:none}
+.blTabs{display:flex;gap:6px;margin-bottom:10px;flex-shrink:0}
+.blTabs button,.blChips button{border:1px solid var(--card-border);background:var(--glass);color:var(--txt);border-radius:999px;padding:9px 6px;font:700 12.5px inherit;font-family:inherit;cursor:pointer}
+.blTabs button{flex:1}.blChips button{padding:8px 12px}
+.blTabs button.on,.blChips button.on{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-color:transparent}
+.blChips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+#blBody{flex-shrink:0}
+.blNote{font-size:12.5px;line-height:1.7;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4)}
+.blCard{display:block;background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;padding:14px;margin-bottom:12px;line-height:1.8;font-size:13.5px;animation:pop .4s both}
+.blCard svg{display:block;width:100%;max-width:230px;margin:0 auto}
+.blCard h3{margin:6px 0;font-size:16px}.blCard p{margin:4px 0}.blCard ul{margin:6px 0 0;padding-right:18px}
+.blCard summary{font-weight:900;font-size:16px;cursor:pointer}
+.blCard .but{color:#fbbf24}[data-theme="light"] .blCard .but{color:#b45309}
+.blH{text-align:center;margin:16px 0 10px}
+.blOpt{display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1.5px solid var(--card-border);background:var(--glass);color:var(--txt);font:700 14px inherit;font-family:inherit;cursor:pointer}
+.blOpt.ok{border-color:#51cf66;background:rgba(81,207,102,.3)}.blOpt.no{border-color:#ff4d6d;background:rgba(255,77,109,.3)}
+#blWhy .btn{margin-top:8px;width:100%}
 </style>
 </head>
 <body>
@@ -493,6 +509,22 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
       <span>Chang et al. (2015). Light-emitting eReaders and sleep. PNAS 112(4):1232-1237.</span>
     </details>
     <p class="fxNote">وێنە سادەکری نە: هەر هەستەک گەلەک پارچەیێن مێشکی پێکڤە بکاردئینیت. ئەڤە دەستنیشانکرنا پزیشکی نینە.</p>
+  </section>
+
+  <!-- Body language -->
+  <section class="screen" id="blang">
+    <div class="bar"><button class="ib" id="blBack">➜</button><h1 class="grad" style="font-size:19px;flex:1;text-align:center">زمانێ لەشی</h1><div style="min-width:40px"></div></div>
+    <div class="blTabs"><button data-t="cue">🖼️ نیشان</button><button data-t="sit">🔎 حالەت</button><button data-t="quiz">❓ تاقیکرن</button><button data-t="myth">⚠️ خەلەتی</button></div>
+    <div id="blBody"></div>
+    <div class="refs" style="margin-top:14px;flex-shrink:0"><h4>📚 ژێدەر</h4><ul style="direction:ltr;text-align:left;padding:0 0 0 18px">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/16859438/" target="_blank" rel="noopener noreferrer">Bond &amp; DePaulo (2006). Accuracy of deception judgments. Pers Soc Psychol Rev, 10(3)</a></li>
+      <li>DePaulo et al. (2003). Cues to deception. Psychological Bulletin, 129(1), 74-118.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/21707129/" target="_blank" rel="noopener noreferrer">Hartwig &amp; Bond (2011). Why do lie-catchers fail? Psychological Bulletin, 137(4)</a></li>
+      <li><a href="https://doi.org/10.1177/1529100619832930" target="_blank" rel="noopener noreferrer">Barrett et al. (2019). Emotional expressions reconsidered. PSPI, 20(1)</a></li>
+      <li>Girard et al. (2021). Reconsidering the Duchenne smile. Affective Science, 2(1), 32-47.</li>
+      <li>Ranehill et al. (2015). Assessing the robustness of power posing. Psychological Science, 26(5), 653-656.</li>
+      <li>Mehrabian, A. (1971). Silent Messages. Wadsworth.</li>
+    </ul><p>وێنە و پسیار یێن Uoz نە.</p></div>
   </section>
 
   <!-- Tests Menu -->
@@ -2335,6 +2367,104 @@ el('fxmCard').onclick=()=>{SFX.click();tabs[0].click();show('fxm');el('fxm').scr
 el('fxmBack').onclick=()=>show('mind');
 el('mindBack').onclick=()=>show('home');
 el('mindCard').onclick=()=>{SFX.click();show('mind');el('mind').scrollTop=0};
+})();
+</script>
+<script>
+(()=>{
+/* ── SVG figures (own drawings) ── */
+const wrap=(b,c)=>`<svg viewBox="0 0 200 160" role="img"><circle cx="100" cy="80" r="72" fill="${c||'#7c5cff'}" opacity=".18"/>${b}</svg>`;
+const L=(d,w=9,c='#ffd9b8')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const C=(x,y,r,c='#ffd9b8')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const E=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+const D='#3b1d2e';
+const face=(o={})=>{let e='';[75,125].forEach(x=>{
+  if(o.eye==='happy')e+=L(`M${x-9} 70 Q${x} 61 ${x+9} 70`,4,D);
+  else if(o.eye==='wide')e+=E(x,70,11,13,'#fff')+C(x,70,5,D);
+  else if(o.eye==='side')e+=E(x,70,10,7,'#fff')+C(x+5,70,4.5,D);
+  else e+=E(x,70,10,7,'#fff')+C(x,70,4.5,D)});
+  const br={up:'M63 52 Q75 42 87 50M113 50 Q125 42 137 52',angry:'M63 50 L88 60M112 60 L137 50',fear:'M63 55 Q76 46 88 43M112 43 Q124 46 137 55'}[o.brow]||'M64 54 Q75 49 86 54M114 54 Q125 49 136 54';
+  const m={smile:L('M76 108 Q100 128 124 108',5,D),big:`<path d="M74 104 Q100 138 126 104 Z" fill="${D}"/>`,fear:E(100,114,17,8,D),angry:L('M80 116 Q100 104 120 116',5,D),flat:L('M82 112 H118',5,D)}[o.mouth||'flat'];
+  return wrap(C(100,82,62)+L('M42 66 Q52 14 100 18 Q150 14 158 66',13,'#4a2c3f')+e+L(br,4,D)+m,o.c)};
+const body=(arms,o={})=>{const h=o.hx||100,n=o.ny||48;return wrap(
+  L(o.legs||'M90 112 L82 150M110 112 L118 150',11,'#4f6bd8')+
+  L(`M${h} ${n+10} L100 112`,30,o.shirt||'#8b5cf6')+C(h,n-14,18)+L(arms),o.c)};
+const hands=(k)=>wrap({
+  open:[60,140].map((x,i)=>{const s=i?-1:1;return E(x,96,20,24,'#ffd9b8')+[-14,-5,5,14].map(d=>L(`M${x+d} 86 L${x+d*1.3} 52`)).join('')+L(`M${x+17*s} 100 L${x+34*s} 82`)}).join(''),
+  steeple:[1,-1].map(s=>L(`M${100-60*s} 138 L${100-28*s} 104 L${100-4*s} 58`,13)+L(`M${100-32*s} 112 L${100-4*s} 76`)+L(`M${100-36*s} 122 L${100-4*s} 96`)).join(''),
+  fist:E(100,88,34,30,'#ffd9b8')+[76,92,108,124].map(x=>C(x,66,10)+L(`M${x} 70 V88`,2,'#c98d6b')).join('')+L('M72 98 Q100 112 122 96')+L('M100 120 V150',30),
+  rub:L('M34 130 Q70 92 112 82',18)+L('M166 130 Q130 92 88 82',18)+L('M78 62 q22 -16 44 0',4,'#facc15')+L('M84 46 q16 -10 32 0',4,'#facc15')}[k]);
+const voice=(k)=>wrap(C(62,80,30)+E(72,92,8,k==='high'?11:7,D)+C(66,70,4,D)+(k==='pause'
+  ?[112,134,156].map(x=>C(x,82,7,'#facc15')).join('')
+  :[0,1,2].map(i=>L(`M${108+i*20} ${62-i*10} Q${126+i*22} 82 ${108+i*20} ${102+i*10}`,5,['#22d3ee','#a78bfa','#f472b6'][i])).join('')));
+
+/* ── Cues: [group, figure, title, see, may, but] ── */
+const G=[['hand','✋ دەست'],['eye','👀 چاڤ'],['face','🙂 دەموچاڤ'],['body','🧍 لەش و پێ'],['voice','🗣️ دەنگ و ئاخفتن']];
+const K=[
+['hand',hands('open'),'دەستێن ڤەکری','کەفا دەستان دیارە و دەمێ ئاخفتنێ دلڤن.','ڤەبوون و ئارامی.','کەسەک دشێت ب ئەنقەست وەسا بکەت؛ ئەڤە بەلگەیا راستگۆیێ نینە.'],
+['hand',hands('steeple'),'سەرێ تبلان بگەهیتە ئێک','تبلێن هەردوو دەستان وەک خانیەکی دگرن.','دبیت باوەری ب ئاخفتنا خوە.','هندەک کەس ژ عەدەتی یان دەمێ هزرکرنێ دکەن.'],
+['hand',hands('rub'),'دەست تێکڤەدان و دەستلێدانا خوە','دەستان تێک ددەت، ستوی یان چەنگێ خوە دمالیت.','دبیت نەئارامی یان فشار؛ مرۆڤ خوە پێ هێمن دکەت.','سەرما، ئێش یان عەدەت ژی دبیت.'],
+['hand',hands('fist'),'مست گرتن','دەست ب توندی گرتینە.','دبیت توڕەیی، خوەگرتن یان گرژی.','دبیت ژ سەرمایێ یان هەڤاندنا هزری بیت.'],
+['eye',face({eye:'side'}),'چاڤ دویرئێخستن','بەرێ خوە ددەتە لایەکی.','دبیت هزرکرن، شەرم یان نەئارامی.','نیشانا درەوێ نینە! گەلەک کەس دەمێ بیرا خوە دئینن وەسا دکەن.'],
+['eye',face({eye:'wide',brow:'up',mouth:'fear'}),'چاڤێن فرەه و بریێن بلند','چاڤ ڤەدبن و بری بلند دبن.','سەرسوڕمان یان ترس.','روناهی یان شێوازێ دەموچاڤی ژی کارتێکرنێ دکەت.'],
+['face',face({eye:'happy',mouth:'big',c:'#facc15'}),'گرنژینا ب چاڤان','دەڤ و دەوروبەرێن چاڤان هەردوو دلڤن.','گەلەک جاران خوەشییەکا دروست.','دشێت ب ئەنقەست ژی بهێتە کرن.'],
+['face',face({mouth:'smile'}),'گرنژینا تنێ ب دەڤی','دەڤ دگرنژیت، چاڤ نەگوهۆڕن.','دبیت گرنژینا جڤاکی و رێزگرتنێ.','نە ب پێدڤی درەو یان نەحەزییە.'],
+['face',face({brow:'fear',eye:'wide',mouth:'fear',c:'#38bdf8'}),'دەموچاڤێ ترسێ','بری بلند و نێزیک، چاڤ ڤەکری، دەڤ کێشای.','دبیت ترس یان دلەراوکێ.','هەر کەس ترسا خوە ب رەنگەکی دیار دکەت.'],
+['face',face({brow:'angry',mouth:'angry',c:'#e11d48'}),'دەموچاڤێ توڕەیێ','بری دهێنە خوارێ و نێزیکی ئێک دبن.','دبیت توڕەیی.','دەمێ سەرنج یان هزرا کویر ژی بری دهێنە خوارێ.'],
+['body',body('M90 64 L66 84 L60 108M110 64 L134 84 L140 108',{c:'#22c55e'}),'لەشێ راست و ڤەکری','مل ڤەکری، سەر بلند.','دبیت باوەری و ئارامی.','کەسێ شەرمین ژی دشێت ژ ناڤدا بباوەر بیت.'],
+['body',body('M94 80 L86 100 L98 110M118 78 L122 98 L108 110',{hx:110,ny:62,c:'#64748b'}),'لەشێ خوە بچووککرن','مل داکەتی، سەر خوار.','دبیت خەمگینی، شەرم یان کێم باوەری.','دبیت تنێ ماندی بیت یان پشت دئێشیت.'],
+['body',body('M90 66 L74 90 L120 82M110 66 L126 90 L80 82'),'دەستێن تێکبری','دەست ل سەر سینگی تێکبریە.','دبیت بەرگری یان نەحەزی.','گەلەک جاران تنێ سەرمایە یان رەحەتی.'],
+['body',body('M96 66 L84 90 L112 96M118 66 L128 90 L140 100',{hx:122,ny:50,c:'#f472b6'}),'خوە بەرەڤ پێش خوارکرن','دەمێ گوهداریێ نێزیک دبیت.','دبیت حەز و گرنگیدان.','دبیت دەنگ باش نەهێتە گوهێ وی.'],
+['body',body('M90 64 L72 92 L76 112M110 64 L128 92 L124 112',{legs:'M90 112 L112 148 L130 148M110 112 L142 140 L158 140'}),'پێ بەرەڤ دەرگەهی','پێ یان لەش بەرەڤ دەرڤە دزڤریت.','دبیت دخوازیت بچیت.','دبیت تنێ جهێ روینشتنێ نە خوەشە.'],
+['voice',voice('high'),'دەنگێ بلندتر و لەرزۆک','دەنگ زراڤ دبیت یان دلەرزیت.','دبیت فشار یان هەلچوون.','مرۆڤێ راستگۆ ژی دەمێ دترسیت وەسا دبیت.'],
+['voice',voice('pause'),'راوەستان و کێم هویرکاری','گەلەک رادوەستیت و چیرۆک یا کورتە.','دڤێت پسیارێن ڤەکری بکەی.','دبیت بیرا وی نەهێت یان شەرم بکەت.']];
+
+/* ── Situations ── */
+const Q=[
+['🤥','یێ راستگۆیە؟','چ نیشانەکا لەشی نینە کو درەوێ ب دڵنیایی دیار بکەت.',['گوهداریا ناڤەرۆکێ بکە: هویرکاری و گونجان هەنە؟','پسیارێن ڤەکری بکە: «پتر بۆ من ڤەگێرە».','گۆتنێ دگەل راستیێن کو دزانی بەراورد بکە.','ژ تنێ چاڤ و دەستان بریارێ نەدە.']],
+['😨','دترسیت یان نەئارامە؟','دبیت ئەڤان ببینی، بەلێ هەر کەس جودایە.',['دەستلێدانا خوە و دەست تێکڤەدان.','دەنگێ بلندتر یان لەرزۆک، بێهنا کورت.','لەشێ خوە بچووک دکەت یان دویر دکەڤیت.','ب نەرمی بێژە: «تو باشی؟ من دیت نەئارامی».']],
+['💪','باوەری ب خوە هەیە؟','باوەرییا دیار هەردەم وەک باوەرییا ناڤ دلی نینە.',['لەشێ راست و لڤینێن هێمن.','دەنگێ روون و نە بلەز.','بەرێخوەدانا چاڤان یا سروشتی (ل دیڤ کەلتۆری).','دشێت بێژیت «نزانم» بێ ترس.']],
+['😊','حەز ژ ئاخفتنا تە دکەت؟','چەند نیشان پێکڤە باشترن ژ ئێک نیشانێ.',['بەرەڤ تە خوار دبیت و لەشێ وی ل تەیە.','سەرێ خوە دهەژینیت و پسیاران دکەت.','گرنژینا ب چاڤان.','هندەک جاران لڤینێن تە دوبارە دکەت.']],
+['🛡️','بەرگریێ دکەت یان نەحەزە؟','بەری هەر تشتی پسیار بکە.',['دەستێن تێکبری دگەل دویرکەتنێ.','بەرسڤێن کورت و سار.','پێ و لەش بەرەڤ دەرڤە.','بابەتی بگوهۆڕە یان دەمەکی بدێ.']]];
+
+/* ── Quiz: [figure, question, options, right, why] ── */
+const Z=[
+[face({eye:'side'}),'دەمێ دئاخڤیت چاڤێ خوە دویر دئێخیت. رامانا وێ چییە؟',['ب دڵنیایی درەوێ دکەت','دبیت چەند ئەگەر هەبن'],1,'ڤەکۆلینان پەیوەندییەکا زۆر لاواز د ناڤبەرا چاڤ دویرئێخستن و درەوێ دا دیتییە.'],
+[face({eye:'happy',mouth:'big'}),'ئەڤ گرنژین نێزیکی چییە؟',['خوەشی','توڕەیی'],0,'چاڤ و دەڤ پێکڤە دلڤن؛ بەلێ دشێت ب ئەنقەست ژی بیت.'],
+[body('M90 66 L74 90 L120 82M110 66 L126 90 L80 82'),'دەستێن خوە تێکبرینە. باشترین هزر چییە؟',['حەز ژ من ناکەت','دبیت سەرما، رەحەتی یان بەرگری بیت'],1,'ئێک نیشان ب تنێ بەس نینە.'],
+[hands('rub'),'دەستێن خوە تێکڤە ددەت. دبیت چ بیت؟',['نەئارامی یان سەرما','ب دڵنیایی تاوانبارە'],0,'خوەهێمنکرن نیشانا تاوانێ نینە.'],
+[body('M90 64 L66 84 L60 108M110 64 L134 84 L140 108'),'ئەڤ راوەستیان پتر چ دیار دکەت؟',['ترس','ئارامی و باوەری'],1,'لەشێ ڤەکری گەلەک جاران وەسا دهێتە دیتن.'],
+[face({brow:'angry',mouth:'angry'}),'بری هاتینە خوارێ. تە چ دڤێت بکەی؟',['پسیار بکەم و گوهداری بکەم','ئێکسەر شەری بکەم'],0,'دبیت توڕە بیت یان تنێ سەرنج ددەت.'],
+[voice('pause'),'دەمێ چیرۆکێ ڤەدگێریت گەلەک رادوەستیت.',['دڵنیایە درەوە','پسیارێن ڤەکری دێ هاریکار بن'],1,'راوەستان گەلەک ئەگەر هەنە.'],
+[body('M96 66 L84 90 L112 96M118 66 L128 90 L140 100',{hx:122,ny:50}),'خوە بەرەڤ تە خوار دکەت.',['دبیت گرنگیێ ددەت','دخوازیت بچیت'],0,'بەلێ سەحکە تشتێن دی ژی.']];
+
+const M=[
+['«درەوین بەرێ خوە نادەتە چاڤێن تە»','راست نینە وەک رێسا. ڤەکۆلینێن مەزن پەیوەندییەکا زۆر لاواز دیتییە.'],
+['«ئەز دشێم ژ دەموچاڤی هەر درەوەکێ بزانم»','خەلک ب تێکرایی نێزیکی ٥٤٪ راست دزانن، کو گەلەک نێزیکی بەختێ (٥٠٪) یە.'],
+['«٩٣٪ێ پەیوەندیێ بێ پەیڤە»','خەلەت هاتیە تێگەهشتن. ڤەکۆلینا Mehrabian تنێ ل سەر دەربڕینا هەست و حەزێ بوو دەمێ پەیڤ و دەنگ نەگونجن.'],
+['«دەموچاڤ هەردەم هەستێ دروست دیار دکەت»','نە. رەنگێ دەربڕینێ ب کەلتۆر، کەس و رەوشێ دگوهۆڕیت.'],
+['«راوەستیانا بهێز دو خولەکان هۆرمۆنان دگوهۆڕیت»','ڤەکۆلینێن دووبارە ئەو کارتێکرنا هۆرمۆنی پشتڕاست نەکر، هەرچەندە دبیت هەستێ باشتر بدەت.']];
+const P=[['📏 ئاستێ ئاسایی','بەری هەر تشتی بزانە ئەو کەس ب ئاسایی چەوایە، پاشی گوهۆڕینێ ببینە.'],['🧩 کۆمەلەیا نیشانان','ژ ئێک نیشانێ بریارێ نەدە؛ چەند نیشانان پێکڤە ببینە.'],['📍 رەوش','جهـ، دەم، کەشوهەوا و کەلتۆری ل بەر چاڤ بگرە.'],['💬 پسیار بکە','باشترین رێک: ب رێز ژ وی بپرسە و گوهداری بکە.'],['🪞 لەشێ خوە ژی','د چاڤپێکەفتنێ دا: راست روینە، دەستێن تە دیار بن، هێمن باخڤە و گوهداریا خوە نیشان بدە.']];
+
+/* ── UI ── */
+const card=document.createElement('div');card.className='card hero';card.style.setProperty('--c','#f59e0b');
+card.innerHTML='<div class="ic">🕵️</div><div class="txt"><b>زمانێ لەشی و خوێندنا مرۆڤان</b><small>دەست، چاڤ، دەموچاڤ و دەنگ چ دبێژن؟</small><div class="tagline">وێنە • تاقیکرن • ژێدەر</div></div>';
+$('#home .grid').appendChild(card);
+const box=$('#blBody');let grp='hand',zi=0,zs=0;
+const note='<p class="blNote">⚠️ ئەڤ نیشانە «دبیت»ن، نە بەلگەنە. مێشکێ کەسێ دی ب چاڤان ناهێتە خواندن.</p>';
+const V={
+ cue(){box.innerHTML=note+'<div class="blChips">'+G.map(g=>`<button data-g="${g[0]}" class="${g[0]===grp?'on':''}">${g[1]}</button>`).join('')+'</div>'+
+  K.filter(k=>k[0]===grp).map(k=>`<article class="blCard">${k[1]}<h3>${k[2]}</h3><p><b>👁️ چ دبینی:</b> ${k[3]}</p><p><b>💡 دبیت:</b> ${k[4]}</p><p class="but"><b>❗ بەلێ:</b> ${k[5]}</p></article>`).join('');
+  box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{SFX.click();grp=b.dataset.g;V.cue()})},
+ sit(){box.innerHTML=Q.map(q=>`<details class="blCard"><summary>${q[0]} ${q[1]}</summary><p class="but">${q[2]}</p><ul>${q[3].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')+'<h3 class="blH">✨ رێسایێن خواندنا مرۆڤان</h3>'+P.map(p=>`<article class="blCard"><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join('')},
+ quiz(){if(zi>=Z.length){box.innerHTML=`<article class="blCard"><h3>🏁 ئەنجام: ${zs} / ${Z.length}</h3><p>${zs>=6?'تو باش دزانی کو نیشان دڤێن ب هشیاری بهێنە خواندن.':'کارتان جارەکا دی بخوینە، ب تایبەتی «بەلێ».'}</p><button class="btn" id="blRe">🔄 دووبارە</button></article>`;$('#blRe').onclick=()=>{zi=zs=0;V.quiz()};return}
+  const z=Z[zi];box.innerHTML=`<article class="blCard">${z[0]}<small>پسیارا ${zi+1} ژ ${Z.length}</small><h3>${z[1]}</h3>${z[2].map((o,i)=>`<button class="blOpt" data-i="${i}">${o}</button>`).join('')}<div id="blWhy"></div></article>`;
+  const bs=[...box.querySelectorAll('.blOpt')];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[z[3]].classList.add('ok');if(i===z[3]){zs++;SFX.ok()}else{b.classList.add('no');SFX.bad()}
+   $('#blWhy').innerHTML=`<p>${z[4]}</p><button class="btn" id="blNx">پشتی وێ ◀</button>`;$('#blNx').onclick=()=>{zi++;V.quiz();$('#blang').scrollTop=0}})},
+ myth(){box.innerHTML=M.map(m=>`<article class="blCard"><h3>❌ ${m[0]}</h3><p>✅ ${m[1]}</p></article>`).join('')}};
+const tabs=[...document.querySelectorAll('.blTabs button')];
+tabs.forEach(b=>b.onclick=()=>{SFX.click();tabs.forEach(x=>x.classList.toggle('on',x===b));V[b.dataset.t]()});
+card.onclick=e=>{e.stopPropagation();SFX.click();tabs[0].click();show('blang')};
+$('#blBack').onclick=()=>{SFX.click();show('home')};
 })();
 </script>
 </body>
