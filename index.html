@@ -385,6 +385,124 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 .blOpt.ok{border-color:#51cf66;background:rgba(81,207,102,.3)}.blOpt.no{border-color:#ff4d6d;background:rgba(255,77,109,.3)}
 #blWhy .btn{margin-top:8px;width:100%}
 </style>
+<style id="rd">
+/* Flat ink-and-paper theme with one kilim band. Delete this block to restore the old look. */
+:root{--bg:#131c2b;--txt:#eef0ea;--muted:#a9b3c1;--panel:#1b2638;--card-bg:#1b2638;--card-border:#2c3a50;--glass:#222e43;--glass-strong:#2a374e;--ib-bg:transparent;--ib-border:#3a4a63;--input-bg:#1b2638;--input-border:#3a4a63;--br-line:#3a4a63;--overlay:rgba(6,10,18,.75);--modal-bg:#1b2638;--accent:#c4454f;--saff:#e0a42b;
+ --serif:"Noto Naskh Arabic","Geeza Pro",Amiri,"Times New Roman",serif}
+[data-theme="light"]{--bg:#eceff2;--txt:#17243a;--muted:#56657c;--panel:#fff;--card-bg:#fff;--card-border:#d3dae3;--glass:#f1f3f6;--glass-strong:#e4e8ee;--ib-border:#c3ccd8;--input-bg:#fff;--input-border:#c3ccd8;--br-line:#c3ccd8;--overlay:rgba(23,36,58,.4);--modal-bg:#fff;--accent:#a8323e;--saff:#b77c0c}
+body::before,[data-theme="light"] body::before{background:var(--bg);animation:none;inset:0}
+body::after,.orb{display:none}
+html,body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+h1,h2,h3,.brand,.rtitle,.qtext,#mt,#brPhase,.card b,summary{font-family:var(--serif)}
+.grad,[data-theme="light"] .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--txt);animation:none}
+.screen.active{animation:none}
+.card,.opt,.sn,.em,.blCard{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.rcard,.br-box,.iqp,.refs,.ab-box,#drawerBg,#modal{backdrop-filter:none;-webkit-backdrop-filter:none}
+.screen .top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-shrink:0}
+.screen .top h1{flex:1;margin:0;font-size:21px;text-align:center}
+.hdr,.bar,.qbar{flex-shrink:0}
+.ib{border-radius:10px;border-color:var(--ib-border)}
+.avatar-btn{background:var(--accent);box-shadow:none;border-radius:10px}
+.logo{filter:none}
+.ld i,#qfill,#tfill,.gauge i,[data-theme="light"] .gauge i{background:var(--saff);box-shadow:none}
+.sub{color:var(--muted);opacity:1}
+
+/* home: a table of contents, not a pile of cards */
+#home .hdr{border:0;margin:0;padding-bottom:12px}
+#home .hdr .brand{font-size:23px}
+.sub-txt{display:none}
+#brCard .ic,#fxmCard .ic{background:#1f6f6b;font-size:0}#fxmCard .ic{background:#a8323e}#brCard .ic svg,#fxmCard .ic svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#home .hdr::after{content:none}
+.kilim{height:14px;flex-shrink:0;margin:0 -16px 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Crect width='28' height='14' fill='%23a8323e'/%3E%3Cpath d='M0 7L7 0l7 7-7 7z' fill='%23e0a42b'/%3E%3Cpath d='M4 7l3-3 3 3-3 3z' fill='%2317243a'/%3E%3Cpath d='M14 7l7-7 7 7-7 7z' fill='%231f6f6b'/%3E%3Cpath d='M18 7l3-3 3 3-3 3z' fill='%23eceff2'/%3E%3C/svg%3E")}
+#home .sub{text-align:start;margin:0 0 4px}
+#home .grid{display:block;flex-shrink:0}
+#home .card.hero{display:flex;gap:14px;align-items:center;width:100%;margin:0;padding:18px 2px;background:none;border:0;border-bottom:1px solid var(--card-border);border-radius:0;box-shadow:none;text-align:start}
+#home .card.hero::before{display:none}
+#home .card.hero .ic{width:46px;height:46px;border-radius:12px;background:var(--c);filter:none;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+#home .card.hero .ic svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#home .card.hero b{font-size:19px;margin:0 0 2px}
+#home .card.hero small{color:var(--muted);opacity:1;font-size:12.5px;line-height:1.7;min-height:0}
+#home .card.hero .tagline{display:none}
+#home a.ig,.soc-btn{box-shadow:none!important;border-radius:10px!important}
+#home a.ig{background:none!important;border:1px solid var(--ib-border);color:var(--txt)!important}
+#home a.ig svg{stroke:var(--txt)}#home a.ig svg circle:last-child{fill:var(--txt)}
+.soc-ig,.soc-tg{background:var(--glass-strong);color:var(--txt);border:1px solid var(--ib-border)}
+.soc-btn svg{stroke:var(--txt)}
+#mind .card.hero,.card{box-shadow:none;border-radius:12px;background:var(--panel)}
+.card::before{display:none}
+.card .ic{filter:none;background:var(--c);border-radius:10px}
+.card .tagline,[data-theme="light"] .card .tagline{background:none;padding:0;color:var(--muted)}
+
+/* test list */
+#testGrid{grid-template-columns:1fr;gap:10px;flex-shrink:0}
+#testGrid .card{display:grid;grid-template-columns:44px 1fr;column-gap:12px;text-align:start;padding:14px;border-inline-start:4px solid var(--c)}
+#testGrid .card .ic{grid-row:1/span 3;margin:0;width:44px;height:44px}
+#testGrid .card b{margin:0;font-size:17px}
+#testGrid .card small{min-height:0;color:var(--muted);opacity:1;font-size:12px}
+#testGrid .card .tagline{justify-self:start;margin-top:4px}
+
+/* controls */
+.btn{background:var(--accent);color:#fff;box-shadow:none;border-radius:10px}
+.btn.sec{background:transparent;color:var(--txt);border:1px solid var(--ib-border)}
+#quiz .opt{border-radius:10px;background:var(--panel);box-shadow:none;transform:none}
+#quiz .opt:hover{transform:none;box-shadow:none}
+.qcat{background:none;border:0;padding:0;color:var(--saff)}
+.rcard,.br-box,.iqp,.ab-box,.refs,.blCard,.subbox{border-radius:12px}
+.rdesc{border-radius:6px}.refs{border-style:solid}.refs a{color:var(--saff)}
+.score-num,.big,#brNum{text-shadow:none}
+.br-done,#brBall,#brMouthAir{filter:none}
+.dr-item{border-radius:10px}.dr-item .ico{background:var(--glass-strong);border-radius:8px}
+.dr-item.active{background:var(--glass);border-color:var(--accent)}
+.brTabs button,#brChips button,.fxTabs button,#fxChips button,.blTabs button,.blChips button{border-radius:8px}
+.brTabs button.on,#brChips button.on,.fxTabs button.on,#fxChips button.on,.fxBtn,.blTabs button.on,.blChips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.acItem i,.acItem:nth-child(n) i{background:var(--glass-strong);color:var(--txt)}
+.acItem,.pad.lit{box-shadow:none}
+.cd .b,.sn.q,.gt.lit{background:var(--accent);box-shadow:none}
+#drawer:not(.show){box-shadow:none}
+:focus-visible{outline:2px solid var(--saff);outline-offset:2px}
+/* home v2: mountain banner + tiles; motion uses only transform and opacity */
+#home .sub,#home .kilim{display:none}
+#home .hdr{padding-bottom:6px}
+.hero-art{flex-shrink:0;position:relative;border-radius:22px;overflow:hidden;margin-bottom:12px;background:#22345a;color:#fff}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero-art .sun{transform-origin:78px 62px;animation:sun 8s ease-in-out infinite;will-change:transform}
+@keyframes sun{50%{transform:scale(1.14)}}
+.hero-art div{position:absolute;top:20px;right:18px;text-align:right;max-width:62%}
+.hero-art h2{margin:0;font-size:27px;line-height:1.5}.hero-art p{margin:2px 0 0;font-size:13px;line-height:1.8;color:#dbe3f3}
+.hero-art i{display:block;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Crect width='20' height='10' fill='%23a8323e'/%3E%3Cpath d='M0 5l5-5 5 5-5 5z' fill='%23e0a42b'/%3E%3Cpath d='M10 5l5-5 5 5-5 5z' fill='%23eceff2'/%3E%3C/svg%3E")}
+#home .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#home .card.hero{grid-column:auto;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:16px;border:0;border-radius:18px;background:var(--c);color:#fff;min-height:150px;overflow:hidden}
+#home .card.hero .ic{width:42px;height:42px;background:rgba(255,255,255,.18)}
+#home .card.hero b{font-size:17px;line-height:1.6;color:#fff}
+#home .card.hero small{color:#fff;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#home .card.hero[data-act=tests]{grid-column:1/-1;flex-direction:row;align-items:center;min-height:104px;gap:14px}
+#home .card.hero[data-act=tests] b{font-size:20px}
+#home .card.hero:last-child:nth-child(odd),#home .card.hero:last-child:nth-child(even){grid-column:auto}
+.card,.btn,.ib,.opt,#quiz .opt,.dr-item,.blOpt{transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .16s!important;touch-action:manipulation}
+.card:active,.btn:active,#quiz .opt:active,.dr-item:active,.blOpt:active,.ib:active{transform:scale(.965)!important}
+.screen{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.screen.active{animation:in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translate3d(0,14px,0)}}
+#home.active .card.hero{animation:in .38s cubic-bezier(.2,.8,.2,1) backwards!important}
+#home.active .card:nth-child(2){animation-delay:.04s!important}#home.active .card:nth-child(3){animation-delay:.08s!important}#home.active .card:nth-child(4){animation-delay:.12s!important}#home.active .card:nth-child(5){animation-delay:.16s!important}
+#drawer{transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
+#drawerBg{backdrop-filter:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* opening screen */
+#splash{background:#22345a;color:#fff;padding:0;gap:0;justify-content:flex-start;overflow:hidden}
+#splash.active{display:flex;animation:none}
+#splash .sp-txt{margin-top:18vh;padding:0 24px;z-index:1}
+#splash h1{color:#fff!important;font-size:30px;margin:0;line-height:1.7;animation:spUp .7s .5s cubic-bezier(.2,.8,.2,1) backwards}
+#splash p{margin:8px 0 0;font-size:17px;color:#f0c467;animation:spUp .7s .9s cubic-bezier(.2,.8,.2,1) backwards}
+#splash .sp-art{position:absolute;inset:0;width:100%;height:100%}
+#splash .sun{animation:spSun 1.8s cubic-bezier(.2,.8,.2,1) backwards}
+#splash .m1{animation:spHill 1s .1s cubic-bezier(.2,.8,.2,1) backwards}
+#splash .m2{animation:spHill 1s .25s cubic-bezier(.2,.8,.2,1) backwards}
+#splash .m3{animation:spHill 1s .4s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes spSun{from{transform:translateY(260px);opacity:0}}
+@keyframes spHill{from{transform:translateY(240px)}}
+@keyframes spUp{from{transform:translateY(18px);opacity:0}}
+</style>
 </head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
@@ -454,7 +572,7 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
   <!-- Brain & Psyche -->
   <section class="screen" id="brain">
     <div class="hdr">
-      <div class="hdr-left"><button class="ib" id="brBack" title="زڤڕین">➜</button></div>
+      <div class="hdr-left"><button class="ib" id="br3Back" title="زڤڕین">➜</button></div>
       <div class="hdr-center"><div class="brand grad">مێشک</div><div class="sub-txt">3D · 360°</div></div>
       <div class="hdr-right"><button class="ib" id="brSpin" title="زڤڕاندن">🔄</button></div>
     </div>
@@ -524,7 +642,7 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
       <li>Girard et al. (2021). Reconsidering the Duchenne smile. Affective Science, 2(1), 32-47.</li>
       <li>Ranehill et al. (2015). Assessing the robustness of power posing. Psychological Science, 26(5), 653-656.</li>
       <li>Mehrabian, A. (1971). Silent Messages. Wadsworth.</li>
-    </ul><p>وێنە و پسیار یێن Uoz نە.</p></div>
+    </ul><p>وێنە و پسیار یێن وێبسایتی نە.</p></div>
   </section>
 
   <!-- Tests Menu -->
@@ -735,11 +853,14 @@ function confetti(n=120,x=innerWidth/2,y=innerHeight/2){
   for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*14,vy:Math.random()*-14-3,g:.35,s:4+Math.random()*7,c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.4,l:80+Math.random()*50});
   if(!raf)loop();
 }
-function loop(){
+let lt=0;
+function loop(now){
+  const f=lt&&now?Math.min(3,(now-lt)/16.667):1;lt=now||0;
   cx.clearRect(0,0,cv.width,cv.height);
   parts=parts.filter(p=>p.l>0&&p.y<cv.height+40);
-  parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/30);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  parts.forEach(p=>{p.vy+=p.g*f;p.x+=p.vx*f;p.y+=p.vy*f;p.r+=p.vr*f;p.l-=f;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/30);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
   raf=parts.length?requestAnimationFrame(loop):0;
+  if(!raf)lt=0;
   if(!raf)cx.clearRect(0,0,cv.width,cv.height);
 }
 
@@ -1266,7 +1387,7 @@ personality:{
     const tie=Object.keys(this.subs).some(k=>x[k]===0)?"ℹ️ تو د لایەنەکی یان پتر دا ٥٠٪ ی، لەوما جۆرێن نێزیک ژی بخوینە.\n\n":"";
     return{c:"#06b6d4",t:code,d:tie+this.types[code]+"\n\n🔎 تو چەوایی:\n"+[...code].map(c=>"• "+this.letters[c]).join("\n")+"\n\n🌧️ د بن فشارێ دا: "+this.stress[code[1]==="S"?"S"+code[3]:"N"+code[2]]};
   },
-  refs:`<p><strong>گرنگە:</strong> چو وەزارەتەکا ساخلەمیێ یان ڕێکخراوەکا نێڤدەولەتی تاقیکرنا ١٦ کەسایەتیان پەسەند نەکریە. گەلەک زانا ڕەخنێ لێ دگرن، و جۆرێ تە دبیت د دووبارەکرنێ دا بگوهۆڕیت. ئەڤە تاقیکرنەکا خوەسەر یا Uoz یە، نە MBTI یە و نە هاتیە پشتڕاستکرن. بۆ خوەناسینێ بکاربینە، نە بۆ دەستنیشانکرن یان هەلبژارتنا کاری.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>Jung, C. G. (1921/1971). <i>Psychological Types</i>. Princeton University Press.</li><li>Myers, I. B., &amp; Myers, P. B. (1980). <i>Gifts Differing</i>.</li><li>McCrae, R. R., &amp; Costa, P. T. (1989). Reinterpreting the MBTI from the perspective of the five-factor model. <i>Journal of Personality</i>, 57(1), 17-40.</li><li><a href="https://www.myersbriggs.org" target="_blank" rel="noopener">The Myers &amp; Briggs Foundation</a></li></ul>`
+  refs:`<p><strong>گرنگە:</strong> چو وەزارەتەکا ساخلەمیێ یان ڕێکخراوەکا نێڤدەولەتی تاقیکرنا ١٦ کەسایەتیان پەسەند نەکریە. گەلەک زانا ڕەخنێ لێ دگرن، و جۆرێ تە دبیت د دووبارەکرنێ دا بگوهۆڕیت. ئەڤە تاقیکرنەکا خوەسەر یا وێبسایتی یە، نە MBTI یە و نە هاتیە پشتڕاستکرن. بۆ خوەناسینێ بکاربینە، نە بۆ دەستنیشانکرن یان هەلبژارتنا کاری.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li>Jung, C. G. (1921/1971). <i>Psychological Types</i>. Princeton University Press.</li><li>Myers, I. B., &amp; Myers, P. B. (1980). <i>Gifts Differing</i>.</li><li>McCrae, R. R., &amp; Costa, P. T. (1989). Reinterpreting the MBTI from the perspective of the five-factor model. <i>Journal of Personality</i>, 57(1), 17-40.</li><li><a href="https://www.myersbriggs.org" target="_blank" rel="noopener">The Myers &amp; Briggs Foundation</a></li></ul>`
 },
 /* 13. Strong personality */
 strong:{
@@ -1299,7 +1420,7 @@ strong:{
     if(s<=37)return{c:"#f59e0b",t:"کەسایەتیەکا ناڤنجی ب هێز",d:"تو د گەلەک هەلویستان دا خوە ڕادگری، بەلێ هندەک جاران دوودل دبی. باوەریا خوە ب ئەزموونێن خوە یێن سەرکەفتی بهێز بکە."+note};
     return{c:"#10b981",t:"کەسایەتیەکا ب هێز",d:"تو ب ئارامی ڕووبرووی ئاستەنگان دبی، و دزانی کەنگی ب تنێ کار بکەی و کەنگی هاریکاریێ بخوازی."+note};
   },
-  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن Uoz نە (ژێدەرێ وان نەهاتیە بەلاڤکرن)، و نەهاتینە پشتڕاستکرنا زانستی.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/strong-personality-test" target="_blank" rel="noopener">Arab Therapy: strong personality test</a></li><li><a href="https://www.apa.org/topics/resilience/building-your-resilience" target="_blank" rel="noopener">American Psychological Association: Building your resilience</a></li><li>Connor, K. M., &amp; Davidson, J. R. T. (2003). Development of a new resilience scale. <i>Depression and Anxiety</i>, 18(2), 76-82. <a href="https://pubmed.ncbi.nlm.nih.gov/12964174/" target="_blank" rel="noopener">PubMed</a></li></ul>`
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن وێبسایتی نە (ژێدەرێ وان نەهاتیە بەلاڤکرن)، و نەهاتینە پشتڕاستکرنا زانستی.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/strong-personality-test" target="_blank" rel="noopener">Arab Therapy: strong personality test</a></li><li><a href="https://www.apa.org/topics/resilience/building-your-resilience" target="_blank" rel="noopener">American Psychological Association: Building your resilience</a></li><li>Connor, K. M., &amp; Davidson, J. R. T. (2003). Development of a new resilience scale. <i>Depression and Anxiety</i>, 18(2), 76-82. <a href="https://pubmed.ncbi.nlm.nih.gov/12964174/" target="_blank" rel="noopener">PubMed</a></li></ul>`
 },
 /* 14. Emotional intelligence */
 eq:{
@@ -1339,7 +1460,7 @@ eq:{
     if(s<=73)return{c:"#f59e0b",t:"ناڤنجی",d:"هندەک شارەزاییێن تە باشن و هندەک پێدڤی ب کارکرنێ هەنە. گوهداریا خەلکی ب باشی بکە و پرسیارا هەستێن وان بکە."};
     return{c:"#10b981",t:"زیرەکیا سۆزداری یا بلند",d:"تو هەستێن خوە و خەلکی باش تێدگەهی و دشێی ب ڕەنگەکێ باش سەرەدەریێ دگەل بکەی."};
   },
-  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/emotional-intelligence-test" target="_blank" rel="noopener">Arab Therapy: emotional intelligence test</a></li><li>Salovey, P., &amp; Mayer, J. D. (1990). Emotional intelligence. <i>Imagination, Cognition and Personality</i>, 9(3), 185-211. <a href="https://doi.org/10.2190/DUGG-P24E-52WK-6CDG" target="_blank" rel="noopener">DOI</a></li><li>O'Connor, P. J., Hill, A., Kaya, M., &amp; Martin, B. (2019). The measurement of emotional intelligence: A critical review. <i>Frontiers in Psychology</i>, 10, 1116.</li><li>Goleman, D. (1995). <i>Emotional Intelligence</i>. Bantam Books.</li></ul>`
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن وێبسایتی نە و نەهاتینە پشتڕاستکرنا زانستی. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/emotional-intelligence-test" target="_blank" rel="noopener">Arab Therapy: emotional intelligence test</a></li><li>Salovey, P., &amp; Mayer, J. D. (1990). Emotional intelligence. <i>Imagination, Cognition and Personality</i>, 9(3), 185-211. <a href="https://doi.org/10.2190/DUGG-P24E-52WK-6CDG" target="_blank" rel="noopener">DOI</a></li><li>O'Connor, P. J., Hill, A., Kaya, M., &amp; Martin, B. (2019). The measurement of emotional intelligence: A critical review. <i>Frontiers in Psychology</i>, 10, 1116.</li><li>Goleman, D. (1995). <i>Emotional Intelligence</i>. Bantam Books.</li></ul>`
 },
 /* 15. Love */
 love:{
@@ -1371,7 +1492,7 @@ love:{
     if(s<=27)return{c:"#f59e0b",t:"حەزلێکرن و نێزیکی",d:"تو گرنگیێ ددەیە ڤی کەسی و حەز ژ هەبوونا وی دکەی، بەلێ هێشتا گەلەک نە کویرە. دەم و ناسینا زێدەتر دێ دیار کەت کا دێ بەرەڤ کیڤە چیت."};
     return{c:"#e11d48",t:"ڤیانەکا بهێز",d:"بەرسڤێن تە نیشانا نێزیکی، پێگیری و ڤیانەکا بهێز ددەن. ڤیانا ساخلەم ڕێزگرتن و ئازادیا هەردوو لایان دپارێزیت. ئەگەر تو هەست دکەی بێی وی نەشێی بژی یان ئەڤ هەستە تە دئێشینیت، دگەل پسپۆرەکێ دەروونی باخڤە."};
   },
-  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی. ئەنجام نەشێت بڕیارێ ل سەر پەیوەندیا تە بدەت. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/love" target="_blank" rel="noopener">Arab Therapy: love test</a></li><li>Sternberg, R. J. (1986). A triangular theory of love. <i>Psychological Review</i>, 93(2), 119-135. <a href="https://doi.org/10.1037/0033-295X.93.2.119" target="_blank" rel="noopener">DOI</a></li><li>Rubin, Z. (1970). Measurement of romantic love. <i>Journal of Personality and Social Psychology</i>, 16(2), 265-273. <a href="https://doi.org/10.1037/h0029841" target="_blank" rel="noopener">DOI</a></li><li>Hatfield, E., &amp; Sprecher, S. (1986). Measuring passionate love in intimate relations. <i>Journal of Adolescence</i>, 9(4), 383-410.</li></ul>`
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن وێبسایتی نە و نەهاتینە پشتڕاستکرنا زانستی. ئەنجام نەشێت بڕیارێ ل سەر پەیوەندیا تە بدەت. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/love" target="_blank" rel="noopener">Arab Therapy: love test</a></li><li>Sternberg, R. J. (1986). A triangular theory of love. <i>Psychological Review</i>, 93(2), 119-135. <a href="https://doi.org/10.1037/0033-295X.93.2.119" target="_blank" rel="noopener">DOI</a></li><li>Rubin, Z. (1970). Measurement of romantic love. <i>Journal of Personality and Social Psychology</i>, 16(2), 265-273. <a href="https://doi.org/10.1037/h0029841" target="_blank" rel="noopener">DOI</a></li><li>Hatfield, E., &amp; Sprecher, S. (1986). Measuring passionate love in intimate relations. <i>Journal of Adolescence</i>, 9(4), 383-410.</li></ul>`
 },
 /* 16. Childhood trauma */
 trauma:{
@@ -1406,7 +1527,7 @@ trauma:{
     if(s<=27)return{c:"#f59e0b",t:"کارتێکرنەکا ناڤنجی",d:"هندەک نیشان هەنە کو دبیت سەرهاتیێن بەرێ یان فشارێن نوکە کارتێکرنێ ل تە بکەن. ئاخفتن دگەل کەسەکێ باوەرپێکری یان دەروونناسەکی دشێت هاریکاریا تە بکەت."};
     return{c:"#e11d48",t:"کارتێکرنەکا بلند",d:"تو گەلەک زەحمەتیان دیار دکەی. ئەڤە نە کێماسیا تەیە و هاریکاری هەیە. باشترە سەرەدانا پسپۆرەکێ دەروونی بکەی. ئەگەر هزرێن ئێشاندنا خۆ هەنە، دەستبەجێ داخوازا هاریکاریێ بکە و ب تنێ نەمینە."};
   },
-  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی. ئەڤە دەستنیشانکرنا تراوما یان PTSD نینە. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/trauma" target="_blank" rel="noopener">Arab Therapy: childhood trauma test</a></li><li>Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. <i>American Journal of Preventive Medicine</i>, 14(4), 245-258. <a href="https://doi.org/10.1016/S0749-3797(98)00017-8" target="_blank" rel="noopener">DOI</a></li><li>SAMHSA (2014). <i>Trauma-Informed Care in Behavioral Health Services</i> (TIP 57).</li><li><a href="https://www.who.int/news-room/fact-sheets/detail/post-traumatic-stress-disorder" target="_blank" rel="noopener">WHO: Post-traumatic stress disorder</a></li></ul>`
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. خال و ئاستێن ئەنجامێ یێن وێبسایتی نە و نەهاتینە پشتڕاستکرنا زانستی. ئەڤە دەستنیشانکرنا تراوما یان PTSD نینە. ژێدەرێن خوارێ ل سەر بابەتی نە.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/trauma" target="_blank" rel="noopener">Arab Therapy: childhood trauma test</a></li><li>Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. <i>American Journal of Preventive Medicine</i>, 14(4), 245-258. <a href="https://doi.org/10.1016/S0749-3797(98)00017-8" target="_blank" rel="noopener">DOI</a></li><li>SAMHSA (2014). <i>Trauma-Informed Care in Behavioral Health Services</i> (TIP 57).</li><li><a href="https://www.who.int/news-room/fact-sheets/detail/post-traumatic-stress-disorder" target="_blank" rel="noopener">WHO: Post-traumatic stress disorder</a></li></ul>`
 },
 /* 17. Career interests */
 career:{
@@ -1450,7 +1571,7 @@ career:{
     d+="\n\nئەڤە تنێ ڕێنماییە. شیان، خواندن و دەرفەتێن کاری ژی ل بەر چاڤ بگرە.";
     return{c:"#f97316",t:top.length>3?"حەزێن تە گەلەک جۆراوجۆرن":"حەزا تە یا سەرەکی: "+top.map(x=>T[x][0]).join(" + "),d};
   },
-  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. دابەشکرنا ٦ جۆران ل سەر مۆدێلا Holland (RIASEC) یە، بەلێ خال و ئەنجام یێن Uoz نە و نەهاتینە پشتڕاستکرنا زانستی.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/career-interest-test" target="_blank" rel="noopener">Arab Therapy: career interest test</a></li><li>Holland, J. L. (1997). <i>Making Vocational Choices</i> (3rd ed.). Psychological Assessment Resources.</li><li><a href="https://www.onetcenter.org/IP.html" target="_blank" rel="noopener">O*NET Interest Profiler</a></li></ul>`
+  refs:`<p><strong>📖 ژێدەر:</strong> پرسیار هاتینە وەرگێڕان ژ تاقیکرنا Arab Therapy. دابەشکرنا ٦ جۆران ل سەر مۆدێلا Holland (RIASEC) یە، بەلێ خال و ئەنجام یێن وێبسایتی نە و نەهاتینە پشتڕاستکرنا زانستی.</p><ul style="direction:ltr;text-align:left;padding:0 0 0 18px"><li><a href="https://arabtherapy.com/ar/tools/career-interest-test" target="_blank" rel="noopener">Arab Therapy: career interest test</a></li><li>Holland, J. L. (1997). <i>Making Vocational Choices</i> (3rd ed.). Psychological Assessment Resources.</li><li><a href="https://www.onetcenter.org/IP.html" target="_blank" rel="noopener">O*NET Interest Profiler</a></li></ul>`
 }};
 
 /* Tests Logic */
@@ -2204,12 +2325,14 @@ function draw(){
     if(p[2]>0)h+=`<span style="left:${p[0]+OFF[0]}px;top:${p[1]+OFF[1]}px">${k==='head'?'مێشک':P[k][0].split(' (')[0]}</span>`}
   lab.innerHTML=h;fx(cam);
 }
-function frame(){
-  const sc=cv.closest('.screen');if(!sc||!sc.classList.contains('active')){running=false;return}
-  if(spin&&!ptr.size)T.yaw+=.004;
-  else if(!ptr.size&&view==='brain')T.yaw+=Math.cos(performance.now()/1400)*.0009;
+let prev=0;
+function frame(now){
+  const f=prev?Math.min(3,(now-prev)/16.667):1;prev=now;
+  const sc=cv.closest('.screen');if(!sc||!sc.classList.contains('active')){running=false;prev=0;return}
+  if(spin&&!ptr.size)T.yaw+=.004*f;
+  else if(!ptr.size&&view==='brain')T.yaw+=Math.cos(performance.now()/1400)*.0009*f;
   if(view==='fx'&&!held)T.yaw=1.45+Math.sin(performance.now()/2600)*.45;
-  const k=.12;for(const q of['yaw','pitch','dist'])C[q]+=(T[q]-C[q])*k;C.tg=C.tg.map((v,i)=>v+(T.tg[i]-v)*k);
+  const k=1-Math.pow(.88,f);for(const q of['yaw','pitch','dist'])C[q]+=(T[q]-C[q])*k;C.tg=C.tg.map((v,i)=>v+(T.tg[i]-v)*k);
   for(const o of objs)if(o.v==='brain'){const d=DIR[o.id],m=view==='brain'&&sel===o.id?.45:0,hx=view==='hemi'&&o.side?o.side*.3:0,l=d?Math.hypot(d[0],d[1],d[2]):1;o.off=o.off.map((v,i)=>v+((d?d[i]/l*m:0)+(i?0:hx)-v)*k)}
   draw();requestAnimationFrame(frame);
 }
@@ -2263,7 +2386,7 @@ cv.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9)};
 el('brIn').onclick=()=>zoom(.8);el('brOut').onclick=()=>zoom(1.25);
 el('brSpin').onclick=()=>spin=!spin;
 document.querySelector('.brTabs').onclick=e=>{const v=e.target.dataset.v;if(v){SFX.click();setView(v)}};
-el('brBack').onclick=()=>show('mind');
+el('br3Back').onclick=()=>show('mind');
 let ready=false;
 el('brCard').onclick=()=>{
   SFX.click();show('brain');el('brain').scrollTop=0;
@@ -2354,7 +2477,7 @@ function rhythm(i=0,a=[]){
     if(noSleep||sleepy||pct<45){c='#6366f1';t='😴 دەمێ بێهنڤەدانێ یە';d='ئەگەر دشێی، ٢٠ خولەکان بنڤە یان زوی بنڤە. بڕیارێن گرنگ پاش بێخە، و ب ماندیبوونێ ترۆمبێلێ نەهاژۆ.'}
     else if(pct>=70&&!stressed){c='#10b981';t='📚 تو ئامادەی بۆ خواندن و کاری';d='کارێ هەرە گران نوکە دەست پێ بکە: ٢٥ - ٥٠ خولەکان بێ مۆبایل، پاشی ٥ - ١٠ خولەکان بێهنڤەدان.'}
     else{c='#f59e0b';t='🚶 بۆ کارێن سڤک ئامادەی';d=(stressed?'بەری دەست پێ بکەی ٥ خولەکان هەناسەیێ هێدی وەربگرە. ':'پیاسەیەکا کورت بکە و ئاڤێ ڤەخوە. ')+'پاشی ب کارەکێ سڤک دەست پێ بکە.'}
-    body.innerHTML=`<div class="fxBox" style="--c:${c};text-align:center"><h3>${t}</h3><div style="font-size:34px;font-weight:800;color:${c}">${pct}%</div><div style="height:10px;border-radius:8px;background:var(--glass-strong);overflow:hidden"><div style="width:${pct}%;height:100%;background:${c}"></div></div><p>${d}</p><small style="opacity:.65">ئەڤە ڕێنیشاندانەکا سادەیە ژ Uoz، نە پێڤەرەکێ زانستی یێ پشتڕاستکری.</small><br><button class="fxBtn">دووبارە</button></div>`;
+    body.innerHTML=`<div class="fxBox" style="--c:${c};text-align:center"><h3>${t}</h3><div style="font-size:34px;font-weight:800;color:${c}">${pct}%</div><div style="height:10px;border-radius:8px;background:var(--glass-strong);overflow:hidden"><div style="width:${pct}%;height:100%;background:${c}"></div></div><p>${d}</p><small style="opacity:.65">ئەڤە ڕێنیشاندانەکا سادەیە ژ وێبسایتی، نە پێڤەرەکێ زانستی یێ پشتڕاستکری.</small><br><button class="fxBtn">دووبارە</button></div>`;
     body.querySelector('.fxBtn').onclick=()=>rhythm();return}
   const[q,o]=Y[i];
   body.innerHTML=`<div class="fxBox fxQ"><h4>پسیارا ${i+1} ژ ${Y.length}</h4><h3>${q}</h3>${o.map(x=>`<button data-v="${x[1]}">${x[0]}</button>`).join('')}</div>`;
@@ -2465,6 +2588,30 @@ const tabs=[...document.querySelectorAll('.blTabs button')];
 tabs.forEach(b=>b.onclick=()=>{SFX.click();tabs.forEach(x=>x.classList.toggle('on',x===b));V[b.dataset.t]()});
 card.onclick=e=>{e.stopPropagation();SFX.click();tabs[0].click();show('blang')};
 $('#blBack').onclick=()=>{SFX.click();show('home')};
+})();
+</script>
+<script>
+(()=>{
+const I={tests:'<path d="M8 4h8v3H8zM8 5.500H5V21h14V5.500h-3M8.500 12l2 2 4-4M8.500 18h7"/>',
+games:'<path d="M9 4h4v3a2 2 0 104 0h3v5h-3a2 2 0 100 4h3v4H4v-4h3a2 2 0 100-4H4V7h5z"/>',
+mind:'<path d="M12 5a3.500 3.500 0 00-6 2.500A3.500 3.500 0 005 14a3.500 3.500 0 007 3zM12 5a3.500 3.500 0 016 2.500A3.500 3.500 0 0119 14a3.500 3.500 0 01-7 3z"/>',
+air:'<path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h8"/>',
+body:'<circle cx="12" cy="5" r="2.500"/><path d="M4 9l8 2 8-4M12 11v4l-4 6M12 15l4 6"/>'};
+const grid=document.querySelector('#home .grid');
+grid.querySelectorAll('.card.hero').forEach(c=>{
+  const t=c.textContent,k=c.dataset.act||(c.id==='mindCard'?'mind':t.includes('هەنەسەدان')?'air':'body');
+  c.querySelector('.ic').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
+  c.style.setProperty('--c',{tests:'#a8323e',games:'#b77c0c',mind:'#1f6f6b',air:'#35618e',body:'#6b4c7a'}[k]);
+});
+[['brCard',I.mind],['fxmCard','<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>']].forEach(([id,p])=>{const e=document.querySelector('#'+id+' .ic');if(e)e.innerHTML='<svg viewBox="0 0 24 24">'+p+'</svg>'});
+const art=document.createElement('div');art.className='hero-art';
+art.innerHTML='<svg viewBox="0 0 360 190" aria-hidden="true"><rect width="360" height="190" fill="#22345a"/><circle class="sun" cx="78" cy="62" r="30" fill="#e0a42b"/><path d="M0 150L70 92l46 38 62-62 74 70 38-30 70 56v26H0z" fill="#35618e"/><path d="M0 168l56-34 60 30 74-52 70 50 44-22 56 30v20H0z" fill="#1f6f6b"/><path d="M0 182q90-26 180-8t180-6v22H0z" fill="#17243a"/></svg><div><h2>بخێرهاتی</h2><p>خو نیاسین و ئارامی</p></div><i></i>';
+document.querySelector('#home .hdr').after(art);
+document.getElementById('splash').innerHTML='<svg class="sp-art" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="195" cy="500" r="74" fill="#e0a42b"/><path class="m1" d="M0 640L80 540l60 52 70-88 90 106 40-36 50 44v226H0z" fill="#35618e"/><path class="m2" d="M0 700l74-56 66 40 84-76 82 76 44-26 40 28v158H0z" fill="#1f6f6b"/><path class="m3" d="M0 746q98-46 196-14t194-8v120H0z" fill="#131c2b"/></svg><div class="sp-txt"><h1>پلاتفۆرما زیرەکی و دەروونی</h1><p>خو نیاسین و ئارامی</p></div>';
+const band=document.createElement('div');band.className='kilim';
+document.querySelector('#home .hdr').after(band);
+/* confetti stays for games, not for test results */
+Object.values(DB).forEach(t=>t.noParty=true);
 })();
 </script>
 </body>
